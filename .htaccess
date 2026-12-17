@@ -1,2 +1,5 @@
 # Hide git and other dot files (the theme folder is a git clone on the server).
 RedirectMatch 404 /\.(git|gitignore|gitattributes|htaccess)
+
+# Server-only scripts (run with WP-CLI) are never reachable from the web.
+RedirectMatch 404 /wp-content/themes/loopin/tools/

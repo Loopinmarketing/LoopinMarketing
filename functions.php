@@ -9,13 +9,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LOOPIN_VERSION', '0.11.0' );
+define( 'LOOPIN_VERSION', '0.13.0' );
 
 require_once get_theme_file_path( 'inc/services.php' );
 require_once get_theme_file_path( 'inc/blog.php' );
 require_once get_theme_file_path( 'inc/contact-details.php' );
 require_once get_theme_file_path( 'inc/enquiries.php' );
 require_once get_theme_file_path( 'inc/contact.php' );
+require_once get_theme_file_path( 'inc/performance.php' );
 
 /**
  * "LoopIn sections" group in the editor's + (Patterns) menu, so the client can
