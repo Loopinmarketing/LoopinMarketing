@@ -9,7 +9,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LOOPIN_VERSION', '0.1.0' );
+define( 'LOOPIN_VERSION', '0.3.0' );
+
+/**
+ * Google Fonts used by the design: Mulish (headings), Instrument Sans (text),
+ * Cormorant italic (gold accent words).
+ */
+function loopin_fonts_url() {
+	return 'https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@1,500&family=Instrument+Sans:wght@400;500;600&family=Mulish:wght@500;600;700&display=swap';
+}
 
 /**
  * Theme supports.
@@ -22,19 +30,64 @@ function loopin_setup() {
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script' ) );
 
-	add_editor_style( 'assets/css/theme.css' );
+	// Same fonts and styles inside the WordPress editor, so it looks like the live site.
+	add_editor_style( array( loopin_fonts_url(), 'assets/css/theme.css' ) );
 }
 add_action( 'after_setup_theme', 'loopin_setup' );
 
 /**
- * Front-end styles.
+ * Front-end fonts and styles.
  */
 function loopin_enqueue_assets() {
+	wp_enqueue_style( 'loopin-fonts', loopin_fonts_url(), array(), null );
 	wp_enqueue_style(
 		'loopin-theme',
 		get_theme_file_uri( 'assets/css/theme.css' ),
-		array(),
+		array( 'loopin-fonts' ),
 		LOOPIN_VERSION
 	);
 }
 add_action( 'wp_enqueue_scripts', 'loopin_enqueue_assets' );
+
+/**
+ * Connect early to the font servers so text appears faster.
+ *
+ * @param array  $urls          URLs to print for resource hints.
+ * @param string $relation_type The relation type the URLs are printed for.
+ * @return array
+ */
+function loopin_resource_hints( $urls, $relation_type ) {
+	if ( 'preconnect' === $relation_type ) {
+		$urls[] = array( 'href' => 'https://fonts.googleapis.com' );
+		$urls[] = array(
+			'href'        => 'https://fonts.gstatic.com',
+			'crossorigin' => 'anonymous',
+		);
+	}
+	return $urls;
+}
+add_filter( 'wp_resource_hints', 'loopin_resource_hints', 10, 2 );
+
+/**
+ * Extra block styles the client can pick in the editor (Block → Styles).
+ */
+function loopin_register_block_styles() {
+	// Small gold uppercase line above headings, e.g. "DIGITAL MARKETING AGENCY".
+	register_block_style(
+		'core/paragraph',
+		array(
+			'name'  => 'label',
+			'label' => __( 'Gold label', 'loopin' ),
+		)
+	);
+
+	// Dark card with a thin border, used for forms and boxes.
+	register_block_style(
+		'core/group',
+		array(
+			'name'  => 'card',
+			'label' => __( 'Card', 'loopin' ),
+		)
+	);
+}
+add_action( 'init', 'loopin_register_block_styles' );
