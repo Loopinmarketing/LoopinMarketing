@@ -1,0 +1,14 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Build output
+*.zip
+node_modules/
+
+# Secrets
+.env
+*.env

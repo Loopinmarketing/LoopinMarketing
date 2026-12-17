@@ -1,0 +1,16 @@
+/* LoopIn theme styles. Colours, fonts and sizes live in theme.json. */
+
+body {
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+	background: var(--wp--preset--color--gold);
+	color: var(--wp--preset--color--black);
+}
+
+:where(a, button, input, select, textarea):focus-visible {
+	outline: 2px solid var(--wp--preset--color--gold);
+	outline-offset: 2px;
+}
