@@ -1654,3 +1654,90 @@ body.blog:not(.paged) .loopin-blog-grid > .wp-block-post:first-child {
 	color: var(--wp--preset--color--gold);
 	margin-right: 4px;
 }
+
+/* ==========================================================================
+   Bigger, bolder brand text (client request, 17 Dec 2026)
+   ========================================================================== */
+
+/* Logo: larger, LOOPIN extra bold, MARKETING medium-bold */
+.loopin-logo {
+	font-size: 20px;
+	letter-spacing: 0.03em;
+}
+
+.loopin-logo a {
+	gap: 12px;
+	font-weight: 600;
+}
+
+.loopin-logo strong {
+	font-weight: 800;
+}
+
+.loopin-logo__mark {
+	width: 52px;
+}
+
+/* Menu: larger and bold */
+.loopin-nav {
+	font-size: 17px;
+	font-weight: 600;
+}
+
+/* Gold labels ("SERVICE 08", "WHAT'S INCLUDED", ...): larger and bold */
+.is-style-label {
+	font-size: 15px;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+}
+
+/* Back links ("← All Services", "← Back to Blogs"): larger, bolder, white */
+.loopin-back {
+	font-size: 16px;
+	font-weight: 600;
+}
+
+.loopin-back a {
+	color: var(--wp--preset--color--white);
+}
+
+/* Tablets: keep the header on one line */
+@media (min-width: 600px) and (max-width: 1023px) {
+	.loopin-logo {
+		font-size: 17px;
+	}
+
+	.loopin-logo__mark {
+		width: 44px;
+	}
+
+	.loopin-nav {
+		font-size: 14px;
+	}
+}
+
+/* Phones: logo a little smaller so it fits next to the menu button */
+@media (max-width: 599px) {
+	.loopin-logo {
+		font-size: 17px;
+	}
+
+	.loopin-logo a {
+		gap: 10px;
+	}
+
+	.loopin-logo__mark {
+		width: 44px;
+	}
+
+	.is-style-label {
+		font-size: 14px;
+	}
+}
+
+/* Small tablets (600-719px): no room for logo + menu + button, so hide the button */
+@media (min-width: 600px) and (max-width: 719px) {
+	.loopin-header .loopin-header__cta.wp-block-buttons {
+		display: none;
+	}
+}
