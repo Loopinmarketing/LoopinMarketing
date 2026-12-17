@@ -1,0 +1,57 @@
+<?php
+/**
+ * Title: Contact page
+ * Slug: loopin/contact-page
+ * Categories: loopin
+ * Inserter: no
+ * Description: Contact page: heading, intro and contact details on the left, the enquiry form on the right.
+ *
+ * @package LoopIn
+ */
+
+?>
+<!-- wp:group {"align":"full","className":"loopin-section loopin-contact","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull loopin-section loopin-contact"><!-- wp:columns {"align":"wide","className":"loopin-contact__columns"} -->
+<div class="wp-block-columns alignwide loopin-contact__columns"><!-- wp:column {"width":"40%","className":"loopin-contact__info"} -->
+<div class="wp-block-column loopin-contact__info" style="flex-basis:40%"><!-- wp:paragraph {"className":"is-style-label"} -->
+<p class="is-style-label">Contact</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":1} -->
+<h1 class="wp-block-heading">Let’s Start a <em>Conversation.</em></h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"loopin-contact__intro"} -->
+<p class="loopin-contact__intro">Tell us about your business, your current marketing channels, and what you are looking to achieve. We reply within one business day.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:separator {"className":"loopin-contact__rule"} -->
+<hr class="wp-block-separator has-alpha-channel-opacity loopin-contact__rule"/>
+<!-- /wp:separator -->
+
+<!-- wp:paragraph {"className":"loopin-contact__label"} -->
+<p class="loopin-contact__label">Email</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"loopin-contact__value"} -->
+<p class="loopin-contact__value"><a href="mailto:hello@loopinmarketing.com">hello@loopinmarketing.com</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"loopin-contact__label"} -->
+<p class="loopin-contact__label">Website</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"loopin-contact__value"} -->
+<p class="loopin-contact__value">loopinmarketing.com</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"width":"60%"} -->
+<div class="wp-block-column" style="flex-basis:60%"><!-- wp:group {"anchor":"contact-form","className":"is-style-card loopin-contact__card","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-card loopin-contact__card" id="contact-form"><!-- wp:shortcode -->
+[loopin_contact_form]
+<!-- /wp:shortcode --></div>
+<!-- /wp:group --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
