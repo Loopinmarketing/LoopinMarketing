@@ -68,7 +68,8 @@
 		button.disabled = true;
 		button.textContent = 'Sending…';
 
-		fetch( form.action, {
+		// getAttribute: form.action would return the hidden input named "action".
+		fetch( form.getAttribute( 'action' ), {
 			method: 'POST',
 			body: new FormData( form ),
 			headers: { Accept: 'application/json' },
