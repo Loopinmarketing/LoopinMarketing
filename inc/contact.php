@@ -23,7 +23,6 @@ function loopin_budget_options() {
 		'₹50,000 – ₹1,00,000 / month',
 		'₹1,00,000 – ₹3,00,000 / month',
 		'Above ₹3,00,000 / month',
-		'Not sure yet',
 	);
 }
 
@@ -156,7 +155,6 @@ function loopin_contact_form_shortcode() {
 				<?php foreach ( loopin_services() as $service ) : ?>
 					<option value="<?php echo esc_attr( $service['name'] ); ?>"><?php echo esc_html( $service['name'] ); ?></option>
 				<?php endforeach; ?>
-				<option value="Not sure yet"><?php esc_html_e( 'Not sure yet', 'loopin' ); ?></option>
 			</select>
 		</p>
 
@@ -263,7 +261,7 @@ function loopin_handle_enquiry() {
 	);
 	// phpcs:enable
 
-	$services = array_merge( wp_list_pluck( loopin_services(), 'name' ), array( 'Not sure yet' ) );
+	$services = wp_list_pluck( loopin_services(), 'name' );
 	$errors   = array();
 	if ( '' === $data['name'] ) {
 		$errors['loopin_name'] = __( 'Please enter your name.', 'loopin' );
