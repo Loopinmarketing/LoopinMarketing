@@ -1,0 +1,150 @@
+<?php
+/**
+ * Builds the starting block content of one service page.
+ * The result is saved into the page once, so the client edits ordinary blocks.
+ *
+ * @package LoopIn
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Block markup for a service page.
+ *
+ * @param string $slug   Service slug, e.g. "seo".
+ * @param int    $number Position in the services list (1-10).
+ * @return string
+ */
+function loopin_service_page_content( $slug, $number ) {
+	$service = loopin_services()[ $slug ];
+	$detail  = loopin_service_details()[ $slug ];
+	$e       = 'esc_html';
+	$contact = esc_url( home_url( '/contact/' ) );
+	$all     = esc_url( home_url( '/services/' ) );
+
+	ob_start();
+	?>
+<!-- wp:group {"align":"full","className":"loopin-section loopin-page-intro loopin-service-intro","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull loopin-section loopin-page-intro loopin-service-intro"><!-- wp:group {"align":"wide","className":"loopin-page-intro__inner","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide loopin-page-intro__inner"><!-- wp:paragraph {"className":"loopin-back"} -->
+<p class="loopin-back"><a href="<?php echo $all; // phpcs:ignore WordPress.Security.EscapeOutput ?>">← All Services</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"is-style-label"} -->
+<p class="is-style-label">Service <?php echo $e( sprintf( '%02d', $number ) ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":1} -->
+<h1 class="wp-block-heading"><?php echo $e( $service['name'] ); ?></h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"loopin-page-intro__text"} -->
+<p class="loopin-page-intro__text"><?php echo $e( $detail['intro'] ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons {"className":"loopin-service-intro__actions"} -->
+<div class="wp-block-buttons loopin-service-intro__actions"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo $contact; // phpcs:ignore WordPress.Security.EscapeOutput ?>">Let’s Talk →</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","className":"loopin-section loopin-offer","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull loopin-section loopin-offer"><!-- wp:columns {"align":"wide","className":"loopin-offer__columns"} -->
+<div class="wp-block-columns alignwide loopin-offer__columns"><!-- wp:column {"width":"34%"} -->
+<div class="wp-block-column" style="flex-basis:34%"><!-- wp:paragraph {"className":"is-style-label"} -->
+<p class="is-style-label">What’s Included</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What We <em>Offer</em></h2>
+<!-- /wp:heading --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"width":"66%"} -->
+<div class="wp-block-column" style="flex-basis:66%"><!-- wp:list {"className":"loopin-checklist"} -->
+<ul class="wp-block-list loopin-checklist"><?php foreach ( $detail['offerings'] as $item ) : ?><!-- wp:list-item -->
+<li><?php echo $e( $item ); ?></li>
+<!-- /wp:list-item --><?php endforeach; ?></ul>
+<!-- /wp:list --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","className":"loopin-section loopin-steps","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull loopin-section loopin-steps"><!-- wp:group {"align":"wide","className":"loopin-steps__head","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide loopin-steps__head"><!-- wp:paragraph {"className":"is-style-label"} -->
+<p class="is-style-label">Our Approach</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Three Steps, <em>No Noise</em></h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:columns {"align":"wide","className":"loopin-steps__columns"} -->
+<div class="wp-block-columns alignwide loopin-steps__columns"><?php foreach ( $detail['approach'] as $i => $step ) : ?><!-- wp:column {"className":"loopin-steps__item"} -->
+<div class="wp-block-column loopin-steps__item"><!-- wp:paragraph {"className":"loopin-steps__number"} -->
+<p class="loopin-steps__number"><?php echo $e( sprintf( '%02d', $i + 1 ) ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3,"className":"loopin-steps__title"} -->
+<h3 class="wp-block-heading loopin-steps__title"><?php echo $e( $step[0] ); ?></h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><?php echo $e( $step[1] ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --><?php endforeach; ?></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","className":"loopin-section loopin-benefits","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull loopin-section loopin-benefits"><!-- wp:group {"align":"wide","className":"loopin-steps__head","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide loopin-steps__head"><!-- wp:paragraph {"className":"is-style-label"} -->
+<p class="is-style-label">Why It Matters</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What You <em>Gain</em></h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:columns {"align":"wide","className":"loopin-benefits__columns"} -->
+<div class="wp-block-columns alignwide loopin-benefits__columns"><?php foreach ( $detail['benefits'] as $benefit ) : ?><!-- wp:column {"className":"loopin-benefits__item"} -->
+<div class="wp-block-column loopin-benefits__item"><!-- wp:heading {"level":3,"className":"loopin-benefits__title"} -->
+<h3 class="wp-block-heading loopin-benefits__title"><?php echo $e( $benefit[0] ); ?></h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><?php echo $e( $benefit[1] ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --><?php endforeach; ?></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","className":"loopin-section loopin-cta","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull loopin-section loopin-cta"><!-- wp:group {"align":"wide","className":"loopin-cta__inner","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
+<div class="wp-block-group alignwide loopin-cta__inner"><!-- wp:group {"className":"loopin-cta__text","layout":{"type":"default"}} -->
+<div class="wp-block-group loopin-cta__text"><!-- wp:heading -->
+<h2 class="wp-block-heading">Ready to start with <em><?php echo $e( $service['name'] ); ?></em>?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Tell us about your goals. We reply within one business day with a clear, practical plan.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo $contact; // phpcs:ignore WordPress.Security.EscapeOutput ?>">Let’s Talk →</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+	<?php
+	return trim( ob_get_clean() );
+}

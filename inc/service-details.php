@@ -1,0 +1,232 @@
+<?php
+/**
+ * Starting text for the 10 service pages (draft for the client to review).
+ * Only used once, when the pages are first created. After that every word is
+ * edited in WordPress: Pages -> Services -> (service).
+ *
+ * @package LoopIn
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Detailed text for each service: what is included, the 3-step approach and the benefits.
+ *
+ * @return array<string, array{intro: string, offerings: string[], approach: array<int, array{0: string, 1: string}>, benefits: array<int, array{0: string, 1: string}>}>
+ */
+function loopin_service_details() {
+	return array(
+		'social-media-marketing'    => array(
+			'intro'     => 'We plan, create and manage social content that keeps your brand visible, consistent and worth following, so your audience grows because people genuinely want to hear from you.',
+			'offerings' => array(
+				'Platform strategy for Instagram, Facebook, LinkedIn and YouTube',
+				'Monthly editorial calendars built around your goals',
+				'Post, carousel and short-form video design',
+				'Captions and copy written in your brand voice',
+				'Community management: comments, messages and replies',
+				'Monthly reports with clear next steps',
+			),
+			'approach'  => array(
+				array( 'Audit & Plan', 'We review your current profiles, audience and competitors, then agree on the channels, themes and posting rhythm that suit your business.' ),
+				array( 'Create & Publish', 'Our team produces each month’s content in advance, shares it for your approval and publishes on schedule.' ),
+				array( 'Engage & Improve', 'We respond to your community, track what resonates and adjust the calendar every month.' ),
+			),
+			'benefits'  => array(
+				array( 'Consistent presence', 'Your brand shows up regularly with a recognisable look and voice.' ),
+				array( 'Time back for your team', 'Planning, design and posting are handled end to end.' ),
+				array( 'Content that earns attention', 'Posts are planned around what your audience actually engages with.' ),
+			),
+		),
+		'meta-ads'                  => array(
+			'intro'     => 'We run Facebook and Instagram advertising that turns attention into enquiries and sales, with structured creative testing and tracking you can trust.',
+			'offerings' => array(
+				'Full-funnel campaign strategy: awareness, consideration and conversion',
+				'Audience planning, retargeting and lookalike audiences',
+				'Ad creative and copy built for testing',
+				'Meta Pixel and Conversions API setup',
+				'Budget management and daily optimisation',
+				'Weekly performance reporting',
+			),
+			'approach'  => array(
+				array( 'Set Up & Track', 'We audit your account, fix tracking and agree on the numbers that matter: cost per lead, cost per purchase and return on ad spend.' ),
+				array( 'Launch & Test', 'We launch a clean campaign structure and test distinct creative angles to learn what your customers respond to.' ),
+				array( 'Scale What Works', 'Budget moves to the winning ads and audiences while weak performers are paused quickly.' ),
+			),
+			'benefits'  => array(
+				array( 'Spend with purpose', 'Every rupee is tied to a clear goal and measured.' ),
+				array( 'Faster learning', 'Structured creative tests show what works sooner.' ),
+				array( 'Clear reporting', 'You always know what you spent and what it returned.' ),
+			),
+		),
+		'google-ads'                => array(
+			'intro'     => 'We build Google Ads campaigns that put your business in front of people who are already searching for what you sell, and we keep sharpening them so less of your budget is wasted.',
+			'offerings' => array(
+				'Search, Performance Max, Shopping, Display and YouTube campaigns',
+				'Keyword research and negative keyword management',
+				'Ad copy and asset writing',
+				'Conversion tracking with Google Tag Manager and GA4',
+				'Landing page recommendations',
+				'Bid strategy, budget pacing and weekly optimisation',
+			),
+			'approach'  => array(
+				array( 'Research & Structure', 'We map the searches your buyers make and build tightly themed campaigns around them.' ),
+				array( 'Launch & Measure', 'Ads go live with conversion tracking in place, so every click can be tied to a result.' ),
+				array( 'Refine & Grow', 'We review search terms, cut wasted spend and expand into what converts.' ),
+			),
+			'benefits'  => array(
+				array( 'High-intent visitors', 'Reach people at the moment they are looking for you.' ),
+				array( 'Less wasted spend', 'Regular search-term reviews keep irrelevant clicks out.' ),
+				array( 'Measurable results', 'Calls, forms and sales are tracked back to campaigns.' ),
+			),
+		),
+		'seo'                       => array(
+			'intro'     => 'We help your website earn more visits from Google over time by fixing technical issues, targeting the right keywords and publishing content that genuinely answers your customers’ questions.',
+			'offerings' => array(
+				'Technical SEO audit and fixes',
+				'Keyword research and content planning',
+				'On-page optimisation: titles, headings and internal links',
+				'Local SEO and Google Business Profile management',
+				'Blog and landing page content',
+				'Monthly ranking and traffic reports',
+			),
+			'approach'  => array(
+				array( 'Audit & Fix', 'We find and fix what holds your site back: speed, indexing, broken links and structure.' ),
+				array( 'Target & Create', 'We choose keywords that match buyer intent and create pages and articles around them.' ),
+				array( 'Measure & Build', 'Every month we track rankings and traffic, update what is working and add new content.' ),
+			),
+			'benefits'  => array(
+				array( 'Traffic that compounds', 'Good rankings keep sending visitors without paying per click.' ),
+				array( 'Trust and visibility', 'Showing up in search builds credibility with buyers.' ),
+				array( 'A stronger website', 'Technical fixes improve the experience for every visitor.' ),
+			),
+		),
+		'chatgpt-ads'               => array(
+			'intro'     => 'People now ask ChatGPT for recommendations before they buy. We help your brand appear in those conversations with sponsored placements, and make sure your business is described accurately when people ask.',
+			'offerings' => array(
+				'ChatGPT ads strategy and account setup',
+				'Topic and prompt research for your category',
+				'Sponsored placement copy and creative',
+				'Landing pages matched to conversational searches',
+				'AI search visibility review: how ChatGPT describes your brand',
+				'Performance tracking and reporting',
+			),
+			'approach'  => array(
+				array( 'Research', 'We study the questions your customers ask AI assistants and where your brand can add value.' ),
+				array( 'Launch', 'We set up sponsored placements with clear messaging and pages built to convert.' ),
+				array( 'Optimise', 'We track results, refine messaging and expand into the topics that perform.' ),
+			),
+			'benefits'  => array(
+				array( 'Reach early adopters', 'Be visible in a channel your competitors may not be using yet.' ),
+				array( 'Meet buyers mid-decision', 'Appear while people are actively asking about what you offer.' ),
+				array( 'Future-ready presence', 'Prepare your brand for search that happens in conversation.' ),
+			),
+		),
+		'content-creation'          => array(
+			'intro'     => 'We produce photography, video and written content that explains what you do clearly and makes people want to learn more, ready for your website, social media and ads.',
+			'offerings' => array(
+				'Product and brand photography',
+				'Short-form video for Reels, Shorts and ads',
+				'Website, blog and email copywriting',
+				'Scripts and storyboards',
+				'Graphic design for social media and campaigns',
+				'Content repurposing across channels',
+			),
+			'approach'  => array(
+				array( 'Brief', 'We agree on the message, the audience and where the content will be used.' ),
+				array( 'Produce', 'Our team shoots, writes and designs, sharing drafts for your feedback.' ),
+				array( 'Deliver', 'You receive finished files in every size and format each channel needs.' ),
+			),
+			'benefits'  => array(
+				array( 'A consistent brand', 'Every piece looks and sounds like your business.' ),
+				array( 'Content that converts', 'Made to inform, engage and lead to action.' ),
+				array( 'Ready for every channel', 'One shoot or brief can power many placements.' ),
+			),
+		),
+		'linkedin-marketing'        => array(
+			'intro'     => 'We build the visibility of your founders and company on LinkedIn and turn it into conversations with the decision-makers you want to reach.',
+			'offerings' => array(
+				'Founder and leadership profile optimisation',
+				'Company page strategy and content',
+				'Thought-leadership posts and ghostwriting',
+				'LinkedIn Ads for B2B lead generation',
+				'Lead Gen Forms and audience targeting',
+				'Monthly reporting on reach and leads',
+			),
+			'approach'  => array(
+				array( 'Position', 'We define what your founders and company should be known for and who needs to hear it.' ),
+				array( 'Publish', 'We write and schedule posts in your voice, and run ads where they help.' ),
+				array( 'Convert', 'We track engagement and leads, and refine the message every month.' ),
+			),
+			'benefits'  => array(
+				array( 'Credibility with buyers', 'Consistent, useful posts build trust before the first call.' ),
+				array( 'Direct reach', 'Get in front of decision-makers by role, industry and company size.' ),
+				array( 'A steady pipeline', 'Content and ads work together to generate qualified leads.' ),
+			),
+		),
+		'website-development'       => array(
+			'intro'     => 'We design and build fast, modern websites that explain your business clearly, turn visitors into enquiries and are easy for your own team to update.',
+			'offerings' => array(
+				'Website strategy, structure and page planning',
+				'Custom design that matches your brand',
+				'WordPress development your team can edit',
+				'Mobile-first, fast and accessible pages',
+				'SEO-ready setup and analytics',
+				'Hosting, security and maintenance support',
+			),
+			'approach'  => array(
+				array( 'Plan', 'We agree on your goals, pages and content before any design starts.' ),
+				array( 'Design & Build', 'You review the design, then we build, test and refine on every screen size.' ),
+				array( 'Launch & Support', 'We launch safely, train your team and stay on hand for updates.' ),
+			),
+			'benefits'  => array(
+				array( 'More enquiries', 'Clear pages and calls to action guide visitors to contact you.' ),
+				array( 'Fast on every device', 'Pages load quickly on phones, tablets and laptops.' ),
+				array( 'Easy to update', 'Edit text, images and blog posts yourself, without code.' ),
+			),
+		),
+		'advertisement-commercials' => array(
+			'intro'     => 'We take your commercial from first idea to finished film, ready for digital platforms, connected TV and social media.',
+			'offerings' => array(
+				'Concept development and scriptwriting',
+				'Storyboards and pre-production planning',
+				'Casting, locations and on-set production',
+				'Editing, colour grading, sound and music',
+				'Versions cut for YouTube, Instagram, OTT and TV',
+				'Subtitles and multi-language versions',
+			),
+			'approach'  => array(
+				array( 'Concept', 'We develop the idea and script around one clear message for your audience.' ),
+				array( 'Production', 'We plan, cast and shoot with a crew sized to your budget.' ),
+				array( 'Post & Delivery', 'We edit, grade and mix, then deliver every format each platform needs.' ),
+			),
+			'benefits'  => array(
+				array( 'One partner, start to finish', 'From script to screen without juggling vendors.' ),
+				array( 'Made for every screen', 'Cut and formatted for each platform you advertise on.' ),
+				array( 'A story people remember', 'Strong ideas make your brand stick after the ad ends.' ),
+			),
+		),
+		'spotify-ads'               => array(
+			'intro'     => 'We create and run audio and podcast advertising on Spotify that reaches listeners during their daily routines and builds lasting recall for your brand.',
+			'offerings' => array(
+				'Spotify Ads campaign strategy and setup',
+				'Audio ad scripts and voice-over production',
+				'Podcast and music listener targeting',
+				'Video takeover and companion banner creative',
+				'Budget management and optimisation',
+				'Reach, frequency and listen-through reporting',
+			),
+			'approach'  => array(
+				array( 'Plan', 'We choose the audiences, moments and formats that fit your goals.' ),
+				array( 'Produce', 'We write and record ads that sound natural and get your message across in seconds.' ),
+				array( 'Run & Report', 'We launch, monitor delivery and report on reach and response.' ),
+			),
+			'benefits'  => array(
+				array( 'Attentive listeners', 'Reach people with their headphones on and attention high.' ),
+				array( 'Strong brand recall', 'Audio repetition helps your name stay top of mind.' ),
+				array( 'Precise targeting', 'Choose listeners by age, location, interests and genre.' ),
+			),
+		),
+	);
+}

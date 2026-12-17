@@ -760,3 +760,125 @@ textarea {
 	.loopin-services__name { font-size: var(--wp--preset--font-size--title); }
 	.loopin-services__row .loopin-more { justify-self: start; margin-top: 4px !important; }
 }
+
+/* ==========================================================================
+   Service detail pages
+   ========================================================================== */
+
+.loopin-back {
+	margin: 0 0 24px;
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.loopin-back a {
+	color: var(--wp--preset--color--muted);
+	text-decoration: none;
+}
+
+.loopin-back a:hover {
+	color: var(--wp--preset--color--gold);
+	text-decoration: none;
+}
+
+.loopin-service-intro__actions {
+	margin-top: 32px;
+}
+
+.loopin-offer__columns,
+.loopin-steps__columns,
+.loopin-benefits__columns {
+	gap: var(--wp--preset--spacing--60);
+}
+
+/* "What we offer" list with gold ticks, two columns on larger screens */
+.loopin-checklist {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0 var(--wp--preset--spacing--50);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border-top: 1px solid var(--wp--preset--color--border);
+}
+
+.loopin-checklist li {
+	position: relative;
+	margin: 0;
+	padding: 16px 0 16px 28px;
+	border-bottom: 1px solid var(--wp--preset--color--border);
+	color: var(--wp--preset--color--white);
+	font-size: var(--wp--preset--font-size--medium);
+	line-height: 1.5;
+}
+
+.loopin-checklist li::before {
+	content: "";
+	position: absolute;
+	left: 2px;
+	top: 22px;
+	width: 12px;
+	height: 7px;
+	border-left: 2px solid var(--wp--preset--color--gold);
+	border-bottom: 2px solid var(--wp--preset--color--gold);
+	transform: rotate(-45deg);
+}
+
+.loopin-steps__head {
+	margin-bottom: var(--wp--preset--spacing--60);
+}
+
+.loopin-steps__head h2 {
+	margin-bottom: 0;
+}
+
+.loopin-steps__item {
+	padding-top: 24px;
+	border-top: 1px solid var(--wp--preset--color--border-strong);
+}
+
+.loopin-steps__number {
+	margin: 0 0 12px;
+	color: var(--wp--preset--color--gold);
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--headline);
+	font-weight: 600;
+}
+
+.loopin-steps__title,
+.loopin-benefits__title {
+	margin: 0 0 8px;
+	font-size: var(--wp--preset--font-size--title);
+	letter-spacing: 0;
+}
+
+.loopin-steps__item p:not(.loopin-steps__number),
+.loopin-benefits__item p {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.6;
+}
+
+.loopin-benefits {
+	background-color: var(--wp--preset--color--black);
+}
+
+.loopin-benefits__item {
+	padding: var(--wp--preset--spacing--50);
+	background-color: var(--wp--preset--color--surface);
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: 4px;
+}
+
+@media (max-width: 781px) {
+	.loopin-offer__columns,
+	.loopin-steps__columns,
+	.loopin-benefits__columns {
+		gap: var(--wp--preset--spacing--40);
+	}
+}
+
+@media (max-width: 599px) {
+	.loopin-checklist {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
