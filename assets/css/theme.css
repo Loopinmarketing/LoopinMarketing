@@ -106,3 +106,280 @@ textarea {
 		animation: none !important;
 	}
 }
+
+/* ==========================================================================
+   Logo (header and footer)
+   ========================================================================== */
+
+.loopin-logo {
+	margin: 0;
+	flex-shrink: 0;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 16px;
+	line-height: 1;
+	letter-spacing: 0.02em;
+}
+
+.loopin-logo a {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	color: var(--wp--preset--color--muted);
+	font-weight: 400;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.loopin-logo a:hover {
+	color: var(--wp--preset--color--muted);
+	text-decoration: none;
+}
+
+.loopin-logo strong {
+	color: var(--wp--preset--color--white);
+	font-weight: 700;
+}
+
+.loopin-logo__mark {
+	display: block;
+	width: 44px;
+	height: auto;
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
+.loopin-header {
+	background-color: var(--wp--preset--color--black);
+	border-bottom: 1px solid var(--wp--preset--color--border);
+}
+
+.loopin-header__inner {
+	min-height: 80px;
+	align-items: center;
+	gap: var(--wp--preset--spacing--40);
+}
+
+/* Menu links */
+.loopin-nav {
+	gap: 32px;
+	font-size: 15px;
+	font-weight: 500;
+}
+
+.loopin-nav .wp-block-navigation-item__content {
+	color: var(--wp--preset--color--muted);
+	text-decoration: none;
+}
+
+.loopin-nav .wp-block-navigation-item__content:hover,
+.loopin-nav .wp-block-navigation-item__content:focus-visible {
+	color: var(--wp--preset--color--white);
+	text-decoration: none;
+}
+
+.loopin-nav .current-menu-item > .wp-block-navigation-item__content,
+.loopin-nav .wp-block-navigation-item__content[aria-current="page"] {
+	color: var(--wp--preset--color--gold);
+}
+
+/* "Let's Talk" inside the menu only shows in the phone menu */
+.loopin-nav .loopin-nav__cta {
+	display: none;
+}
+
+/* Header button */
+.loopin-header__cta {
+	flex-shrink: 0;
+}
+
+.loopin-header__cta .wp-block-button__link {
+	padding: 10px 24px;
+}
+
+/* Phone menu button */
+.loopin-nav .wp-block-navigation__responsive-container-open {
+	width: 40px;
+	height: 40px;
+	justify-content: center;
+	align-items: center;
+	color: var(--wp--preset--color--white);
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: 4px;
+}
+
+.loopin-nav .wp-block-navigation__responsive-container-open:hover {
+	color: var(--wp--preset--color--gold);
+	border-color: var(--wp--preset--color--gold);
+}
+
+/* Phone menu (opened) */
+.loopin-nav .wp-block-navigation__responsive-container.is-menu-open {
+	padding: 24px;
+	background-color: var(--wp--preset--color--black);
+}
+
+.loopin-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content {
+	padding-top: 56px;
+}
+
+.loopin-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container {
+	gap: 20px;
+	font-size: 18px;
+}
+
+.loopin-nav .wp-block-navigation__responsive-container.is-menu-open .loopin-nav__cta {
+	display: block;
+	margin-top: 12px;
+}
+
+.loopin-nav .wp-block-navigation__responsive-container.is-menu-open .loopin-nav__cta > .wp-block-navigation-item__content {
+	display: inline-block;
+	padding: 12px 24px;
+	border-radius: 4px;
+	background-color: var(--wp--preset--color--gold);
+	color: var(--wp--preset--color--black);
+	font-size: 15px;
+}
+
+.loopin-nav .wp-block-navigation__responsive-container-close {
+	color: var(--wp--preset--color--white);
+}
+
+/* Phones: logo left, menu button right, header button hidden (it is in the menu) */
+@media (max-width: 599px) {
+	.loopin-header__cta {
+		display: none;
+	}
+
+	.loopin-header__inner .loopin-nav {
+		margin-left: auto;
+	}
+}
+
+/* Tablets: tighter menu */
+@media (min-width: 600px) and (max-width: 1023px) {
+	.loopin-nav {
+		gap: 20px;
+		font-size: 14px;
+	}
+
+	.loopin-header__cta .wp-block-button__link {
+		padding: 10px 16px;
+	}
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.loopin-footer {
+	margin-top: 0;
+	overflow-x: clip;
+	padding-top: var(--wp--preset--spacing--70);
+	background-color: var(--wp--preset--color--black);
+	border-top: 1px solid var(--wp--preset--color--border);
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.6;
+}
+
+.loopin-footer__columns {
+	gap: var(--wp--preset--spacing--60);
+	margin-bottom: var(--wp--preset--spacing--70);
+}
+
+.loopin-footer__text {
+	max-width: 300px;
+	margin-top: 20px;
+	color: var(--wp--preset--color--muted);
+}
+
+.loopin-footer .loopin-footer__heading {
+	margin: 0 0 12px;
+	color: var(--wp--preset--color--white);
+	font-family: var(--wp--preset--font-family--body);
+	font-size: var(--wp--preset--font-size--label);
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.loopin-footer__links {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.loopin-footer__links li + li {
+	margin-top: 6px;
+}
+
+.loopin-footer a:where(:not(.loopin-logo a)) {
+	color: var(--wp--preset--color--muted);
+	text-decoration: none;
+}
+
+.loopin-footer a:where(:not(.loopin-logo a)):hover,
+.loopin-footer a:where(:not(.loopin-logo a)):focus-visible {
+	color: var(--wp--preset--color--white);
+	text-decoration: none;
+}
+
+.loopin-footer__bottom {
+	padding-top: var(--wp--preset--spacing--40);
+	padding-bottom: var(--wp--preset--spacing--40);
+	color: var(--wp--preset--color--muted);
+}
+
+.loopin-footer__bottom p {
+	margin: 0;
+}
+
+.loopin-footer__legal {
+	display: flex;
+	gap: 24px;
+}
+
+/* The bottom border must run the full page width, like the design */
+.loopin-footer__bottom.alignwide {
+	position: relative;
+}
+
+.loopin-footer__bottom.alignwide::before {
+	content: "";
+	position: absolute;
+	top: -1px;
+	left: 50%;
+	width: 100vw;
+	transform: translateX(-50%);
+	border-top: 1px solid var(--wp--preset--color--border);
+}
+
+
+@media (max-width: 781px) {
+	.loopin-footer__columns {
+		gap: var(--wp--preset--spacing--50);
+	}
+
+	.loopin-footer__bottom {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 12px;
+	}
+}
+
+/* ==========================================================================
+   Page body between header and footer
+   ========================================================================== */
+
+/* No gaps between header, page body and footer */
+.wp-site-blocks > * + * {
+	margin-block-start: 0;
+}
+
+.loopin-main {
+	margin-top: 0;
+	padding-top: var(--wp--preset--spacing--70);
+	padding-bottom: var(--wp--preset--spacing--80);
+}

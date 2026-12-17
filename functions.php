@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LOOPIN_VERSION', '0.3.0' );
+define( 'LOOPIN_VERSION', '0.4.0' );
 
 /**
  * Google Fonts used by the design: Mulish (headings), Instrument Sans (text),
@@ -46,8 +46,33 @@ function loopin_enqueue_assets() {
 		array( 'loopin-fonts' ),
 		LOOPIN_VERSION
 	);
+	wp_enqueue_script(
+		'loopin-navigation',
+		get_theme_file_uri( 'assets/js/navigation.js' ),
+		array(),
+		LOOPIN_VERSION,
+		array(
+			'strategy'  => 'defer',
+			'in_footer' => true,
+		)
+	);
 }
 add_action( 'wp_enqueue_scripts', 'loopin_enqueue_assets' );
+
+/**
+ * Browser-tab icon: the gold LoopIn mark, until a Site Icon is set in
+ * Settings -> General (that one wins when it exists).
+ */
+function loopin_favicon() {
+	if ( has_site_icon() ) {
+		return;
+	}
+	printf(
+		'<link rel="icon" href="%s" type="image/svg+xml">' . "\n",
+		esc_url( get_theme_file_uri( 'assets/images/logo-mark.svg' ) )
+	);
+}
+add_action( 'wp_head', 'loopin_favicon' );
 
 /**
  * Connect early to the font servers so text appears faster.

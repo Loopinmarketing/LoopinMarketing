@@ -1,0 +1,95 @@
+<?php
+/**
+ * Title: Footer
+ * Slug: loopin/footer
+ * Categories: footer
+ * Block Types: core/template-part/footer
+ * Inserter: no
+ *
+ * @package LoopIn
+ */
+
+$loopin_services = array(
+	'social-media-marketing'    => 'Social Media Marketing',
+	'meta-ads'                  => 'Meta Ads',
+	'google-ads'                => 'Google Ads',
+	'seo'                       => 'SEO',
+	'branding'                  => 'Branding',
+	'content-creation'          => 'Content Creation',
+	'linkedin-marketing'        => 'LinkedIn Marketing',
+	'website-development'       => 'Website Development',
+	'advertisement-commercials' => 'Advertisement Commercials',
+	'spotify-ads'               => 'Spotify Ads',
+);
+?>
+<!-- wp:group {"className":"loopin-footer","layout":{"type":"constrained"}} -->
+<div class="wp-block-group loopin-footer"><!-- wp:columns {"align":"wide","className":"loopin-footer__columns"} -->
+<div class="wp-block-columns alignwide loopin-footer__columns"><!-- wp:column {"width":"34%","className":"loopin-footer__about"} -->
+<div class="wp-block-column loopin-footer__about" style="flex-basis:34%"><!-- wp:paragraph {"className":"loopin-logo"} -->
+<p class="loopin-logo"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img class="loopin-logo__mark" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/logo-mark.svg' ) ); ?>" alt="" width="44" height="22"><strong>LOOPIN</strong> MARKETING</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"loopin-footer__text"} -->
+<p class="loopin-footer__text">LoopIn Marketing helps businesses grow with social media, paid ads, SEO, branding and content.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"width":"18%"} -->
+<div class="wp-block-column" style="flex-basis:18%"><!-- wp:heading {"level":2,"className":"loopin-footer__heading"} -->
+<h2 class="wp-block-heading loopin-footer__heading">Navigation</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"className":"loopin-footer__links"} -->
+<ul class="wp-block-list loopin-footer__links"><!-- wp:list-item -->
+<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="<?php echo esc_url( home_url( '/services/' ) ); ?>">Services</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="<?php echo esc_url( home_url( '/blogs/' ) ); ?>">Blogs</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Contact</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"width":"24%"} -->
+<div class="wp-block-column" style="flex-basis:24%"><!-- wp:heading {"level":2,"className":"loopin-footer__heading"} -->
+<h2 class="wp-block-heading loopin-footer__heading">Services</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"className":"loopin-footer__links"} -->
+<ul class="wp-block-list loopin-footer__links"><?php foreach ( $loopin_services as $loopin_slug => $loopin_name ) : ?><!-- wp:list-item -->
+<li><a href="<?php echo esc_url( home_url( '/services/' . $loopin_slug . '/' ) ); ?>"><?php echo esc_html( $loopin_name ); ?></a></li>
+<!-- /wp:list-item --><?php endforeach; ?></ul>
+<!-- /wp:list --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"width":"24%"} -->
+<div class="wp-block-column" style="flex-basis:24%"><!-- wp:heading {"level":2,"className":"loopin-footer__heading"} -->
+<h2 class="wp-block-heading loopin-footer__heading">Contact</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"className":"loopin-footer__links"} -->
+<ul class="wp-block-list loopin-footer__links"><!-- wp:list-item -->
+<li><a href="mailto:hello@loopinmarketing.com">hello@loopinmarketing.com</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:group {"align":"wide","className":"loopin-footer__bottom","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
+<div class="wp-block-group alignwide loopin-footer__bottom"><!-- wp:paragraph -->
+<p>© <?php echo esc_html( gmdate( 'Y' ) ); ?> LoopIn Marketing. All rights reserved.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"loopin-footer__legal"} -->
+<p class="loopin-footer__legal"><a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>">Privacy Policy</a><a href="<?php echo esc_url( home_url( '/terms-of-use/' ) ); ?>">Terms of Use</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
