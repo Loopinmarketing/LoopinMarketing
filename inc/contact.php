@@ -50,7 +50,7 @@ function loopin_phone_codes() {
  */
 function loopin_enquiry_recipient() {
 	$email = get_option( 'loopin_enquiry_email', '' );
-	return is_email( $email ) ? $email : 'hello@loopinmarketing.com';
+	return is_email( $email ) ? $email : loopin_contact( 'email' );
 }
 
 /**
@@ -63,7 +63,7 @@ function loopin_enquiry_setting() {
 		array(
 			'type'              => 'string',
 			'sanitize_callback' => 'sanitize_email',
-			'default'           => 'hello@loopinmarketing.com',
+			'default'           => loopin_contact( 'email' ),
 		)
 	);
 	add_settings_field(
@@ -247,7 +247,7 @@ function loopin_handle_enquiry() {
 	$ip_key = 'loopin_enq_' . md5( isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '' );
 	$count  = (int) get_transient( $ip_key );
 	if ( $count >= 5 ) {
-		$fail( __( 'Too many messages. Please email us directly at hello@loopinmarketing.com.', 'loopin' ) );
+		$fail( sprintf( /* translators: %s: email address. */ __( 'Too many messages. Please email us directly at %s.', 'loopin' ), loopin_contact( 'email' ) ) );
 	}
 
 	$data = array(
@@ -315,7 +315,7 @@ function loopin_handle_enquiry() {
 		true
 	);
 	if ( is_wp_error( $enquiry_id ) ) {
-		$fail( __( 'Sorry, your message could not be saved. Please email hello@loopinmarketing.com.', 'loopin' ) );
+		$fail( sprintf( /* translators: %s: email address. */ __( 'Sorry, your message could not be saved. Please email %s.', 'loopin' ), loopin_contact( 'email' ) ) );
 	}
 	set_transient( $ip_key, $count + 1, HOUR_IN_SECONDS );
 

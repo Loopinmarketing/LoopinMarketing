@@ -1,0 +1,40 @@
+<?php
+/**
+ * LoopIn Marketing contact details, in one place.
+ * The footer, the Contact page and the enquiry emails all read from here.
+ *
+ * @package LoopIn
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Business contact details.
+ *
+ * @return array{email: string, phone: string, phone_link: string, website: string, instagram: string, instagram_handle: string, linkedin: string, linkedin_name: string}
+ */
+function loopin_contact_details() {
+	return array(
+		'email'            => 'loopinmarketing23@gmail.com',
+		'phone'            => '+91 93617 35234',
+		'phone_link'       => '+919361735234',
+		'website'          => 'loopinmarketing.com',
+		'instagram'        => 'https://www.instagram.com/loopin.marketing/',
+		'instagram_handle' => '@loopin.marketing',
+		'linkedin'         => 'https://www.linkedin.com/company/loopin-marketing/',
+		'linkedin_name'    => 'Loopin Marketing',
+	);
+}
+
+/**
+ * One contact detail, e.g. loopin_contact( 'email' ).
+ *
+ * @param string $key Detail name.
+ * @return string
+ */
+function loopin_contact( $key ) {
+	$details = loopin_contact_details();
+	return isset( $details[ $key ] ) ? $details[ $key ] : '';
+}

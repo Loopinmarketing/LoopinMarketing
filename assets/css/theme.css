@@ -1514,3 +1514,30 @@ body.blog:not(.paged) .loopin-blog-grid > .wp-block-post:first-child {
 		width: 100%;
 	}
 }
+
+/* Footer social icons (Instagram, LinkedIn) */
+.loopin-footer .loopin-social {
+	gap: 16px;
+	margin-top: 16px;
+	padding: 0;
+	font-size: 20px;
+}
+
+.loopin-footer .loopin-social .wp-social-link {
+	color: var(--wp--preset--color--muted);
+	background: none !important;
+}
+
+.loopin-footer .loopin-social .wp-social-link:hover {
+	color: var(--wp--preset--color--gold);
+	transform: none;
+}
+
+.loopin-footer .loopin-social .wp-social-link a {
+	padding: 0;
+	color: inherit !important;
+}
+
+.loopin-footer .loopin-social svg {
+	fill: currentColor;
+}

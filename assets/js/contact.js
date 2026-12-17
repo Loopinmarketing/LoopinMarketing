@@ -91,7 +91,7 @@
 				}
 			} )
 			.catch( function () {
-				showResult( 'Could not send right now. Please email hello@loopinmarketing.com.', false );
+				showResult( 'Could not send right now. Please try again in a minute.', false );
 			} )
 			.finally( function () {
 				button.disabled = false;

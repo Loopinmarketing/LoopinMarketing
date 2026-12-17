@@ -34,15 +34,31 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"loopin-contact__value"} -->
-<p class="loopin-contact__value"><a href="mailto:hello@loopinmarketing.com">hello@loopinmarketing.com</a></p>
+<p class="loopin-contact__value"><a href="mailto:<?php echo esc_attr( loopin_contact( 'email' ) ); ?>"><?php echo esc_html( loopin_contact( 'email' ) ); ?></a></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"loopin-contact__label"} -->
-<p class="loopin-contact__label">Website</p>
+<p class="loopin-contact__label">Phone</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"loopin-contact__value"} -->
-<p class="loopin-contact__value">loopinmarketing.com</p>
+<p class="loopin-contact__value"><a href="tel:<?php echo esc_attr( loopin_contact( 'phone_link' ) ); ?>"><?php echo esc_html( loopin_contact( 'phone' ) ); ?></a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"loopin-contact__label"} -->
+<p class="loopin-contact__label">Instagram</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"loopin-contact__value"} -->
+<p class="loopin-contact__value"><a href="<?php echo esc_url( loopin_contact( 'instagram' ) ); ?>" target="_blank" rel="noreferrer noopener"><?php echo esc_html( loopin_contact( 'instagram_handle' ) ); ?></a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"loopin-contact__label"} -->
+<p class="loopin-contact__label">LinkedIn</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"loopin-contact__value"} -->
+<p class="loopin-contact__value"><a href="<?php echo esc_url( loopin_contact( 'linkedin' ) ); ?>" target="_blank" rel="noreferrer noopener"><?php echo esc_html( loopin_contact( 'linkedin_name' ) ); ?></a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 

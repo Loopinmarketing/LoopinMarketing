@@ -66,9 +66,19 @@ $loopin_services = loopin_services();
 
 <!-- wp:list {"className":"loopin-footer__links"} -->
 <ul class="wp-block-list loopin-footer__links"><!-- wp:list-item -->
-<li><a href="mailto:hello@loopinmarketing.com">hello@loopinmarketing.com</a></li>
+<li><a href="mailto:<?php echo esc_attr( loopin_contact( 'email' ) ); ?>"><?php echo esc_html( loopin_contact( 'email' ) ); ?></a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="tel:<?php echo esc_attr( loopin_contact( 'phone_link' ) ); ?>"><?php echo esc_html( loopin_contact( 'phone' ) ); ?></a></li>
 <!-- /wp:list-item --></ul>
-<!-- /wp:list --></div>
+<!-- /wp:list -->
+
+<!-- wp:social-links {"className":"is-style-logos-only loopin-social"} -->
+<ul class="wp-block-social-links is-style-logos-only loopin-social"><!-- wp:social-link {"url":"<?php echo esc_url( loopin_contact( 'instagram' ) ); ?>","service":"instagram","label":"LoopIn Marketing on Instagram"} /-->
+
+<!-- wp:social-link {"url":"<?php echo esc_url( loopin_contact( 'linkedin' ) ); ?>","service":"linkedin","label":"LoopIn Marketing on LinkedIn"} /--></ul>
+<!-- /wp:social-links --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
 
