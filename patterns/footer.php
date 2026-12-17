@@ -70,6 +70,10 @@ $loopin_services = loopin_services();
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
+<li><a href="<?php echo esc_url( loopin_contact( 'maps' ) ); ?>" target="_blank" rel="noreferrer noopener" class="loopin-footer__address"><?php echo esc_html( loopin_contact( 'address' ) ); ?></a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
 <li><a href="tel:<?php echo esc_attr( loopin_contact( 'phone_link' ) ); ?>"><?php echo esc_html( loopin_contact( 'phone' ) ); ?></a></li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->

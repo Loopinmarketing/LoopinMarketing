@@ -1587,3 +1587,10 @@ body.blog:not(.paged) .loopin-blog-grid > .wp-block-post:first-child {
 	margin-top: 32px;
 	gap: 12px;
 }
+
+/* Footer address: wraps onto two lines, never wider than its column */
+.loopin-footer .loopin-footer__address {
+	display: inline-block;
+	max-width: 260px;
+	line-height: 1.5;
+}
