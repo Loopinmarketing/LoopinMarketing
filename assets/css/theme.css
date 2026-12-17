@@ -1594,3 +1594,63 @@ body.blog:not(.paged) .loopin-blog-grid > .wp-block-post:first-child {
 	max-width: 260px;
 	line-height: 1.5;
 }
+
+/* ==========================================================================
+   Table of Contents Plus box on long blog posts: dark and gold, like the site
+   ========================================================================== */
+
+.loopin-article__content #toc_container {
+	width: auto !important;
+	max-width: 100%;
+	margin: 0 0 2em;
+	padding: 20px 24px;
+	background: var(--wp--preset--color--surface) !important;
+	border: 1px solid var(--wp--preset--color--border) !important;
+	border-left: 2px solid var(--wp--preset--color--gold) !important;
+	border-radius: 4px;
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.loopin-article__content #toc_container .toc_title {
+	margin: 0 0 8px;
+	color: var(--wp--preset--color--white) !important;
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 600;
+	text-align: left;
+}
+
+.loopin-article__content #toc_container .toc_toggle a {
+	color: var(--wp--preset--color--gold);
+}
+
+.loopin-article__content #toc_container ul {
+	margin: 0;
+	padding-left: 0;
+	list-style: none;
+}
+
+.loopin-article__content #toc_container ul ul {
+	padding-left: 16px;
+}
+
+.loopin-article__content #toc_container li {
+	margin: 6px 0;
+}
+
+.loopin-article__content #toc_container li::marker {
+	content: none;
+}
+
+.loopin-article__content #toc_container a {
+	color: var(--wp--preset--color--muted);
+	text-decoration: none;
+}
+
+.loopin-article__content #toc_container a:hover {
+	color: var(--wp--preset--color--gold);
+}
+
+.loopin-article__content #toc_container .toc_number {
+	color: var(--wp--preset--color--gold);
+	margin-right: 4px;
+}
