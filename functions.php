@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LOOPIN_VERSION', '0.4.0' );
+define( 'LOOPIN_VERSION', '0.4.1' );
 
 /**
  * Google Fonts used by the design: Mulish (headings), Instrument Sans (text),

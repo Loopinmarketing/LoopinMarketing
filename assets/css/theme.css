@@ -224,7 +224,17 @@ textarea {
 	padding-top: 56px;
 }
 
+/* Phone menu: links on the left, like the design */
+.loopin-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content,
 .loopin-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container {
+	align-items: flex-start;
+	justify-content: flex-start;
+	text-align: left;
+}
+
+.loopin-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container {
+	margin-left: 0;
+	margin-right: 0;
 	gap: 20px;
 	font-size: 18px;
 }
@@ -249,7 +259,7 @@ textarea {
 
 /* Phones: logo left, menu button right, header button hidden (it is in the menu) */
 @media (max-width: 599px) {
-	.loopin-header__cta {
+	.loopin-header .loopin-header__cta.wp-block-buttons {
 		display: none;
 	}
 
@@ -361,7 +371,24 @@ textarea {
 	.loopin-footer__columns {
 		gap: var(--wp--preset--spacing--50);
 	}
+}
 
+/* Tablets: footer columns in a 2 x 2 grid */
+@media (min-width: 600px) and (max-width: 781px) {
+	.loopin-footer .loopin-footer__columns {
+		flex-wrap: wrap !important;
+		column-gap: 32px;
+		row-gap: 40px;
+	}
+
+	.loopin-footer .loopin-footer__columns > .wp-block-column {
+		flex-basis: calc(50% - 16px) !important;
+		flex-grow: 0;
+	}
+}
+
+/* Phones: bottom bar stacks */
+@media (max-width: 599px) {
 	.loopin-footer__bottom {
 		flex-direction: column;
 		align-items: flex-start;
