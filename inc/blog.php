@@ -139,3 +139,58 @@ function loopin_query_loop_show_private_to_admins( $query ) {
 	return $query;
 }
 add_filter( 'query_loop_block_query_vars', 'loopin_query_loop_show_private_to_admins' );
+
+/**
+ * "Related Articles" (Query Loop with class "loopin-related__query") on a blog
+ * post: the newest posts from the same category, never the post being read.
+ * If the category has too few, other recent posts fill the gap.
+ *
+ * @param array    $query Query vars built from the Query Loop block.
+ * @param WP_Block $block The Query Loop block.
+ * @return array
+ */
+function loopin_related_posts_query( $query, $block ) {
+	$class = isset( $block->parsed_block['attrs']['className'] ) ? $block->parsed_block['attrs']['className'] : '';
+	if ( false === strpos( $class, 'loopin-related__query' ) || ! is_singular( 'post' ) ) {
+		return $query;
+	}
+
+	$current = get_queried_object_id();
+	$wanted  = isset( $query['posts_per_page'] ) ? (int) $query['posts_per_page'] : 2;
+	$cats    = wp_get_post_categories( $current );
+	$status  = isset( $query['post_status'] ) ? $query['post_status'] : 'publish';
+
+	$same = $cats ? get_posts(
+		array(
+			'post_type'      => 'post',
+			'post_status'    => $status,
+			'category__in'   => $cats,
+			'post__not_in'   => array( $current ),
+			'posts_per_page' => $wanted,
+			'fields'         => 'ids',
+		)
+	) : array();
+
+	if ( count( $same ) < $wanted ) {
+		$same = array_merge(
+			$same,
+			get_posts(
+				array(
+					'post_type'      => 'post',
+					'post_status'    => $status,
+					'post__not_in'   => array_merge( array( $current ), $same ),
+					'posts_per_page' => $wanted - count( $same ),
+					'fields'         => 'ids',
+				)
+			)
+		);
+	}
+
+	$query['post__in']     = $same ? $same : array( 0 );
+	$query['orderby']      = 'post__in';
+	$query['post__not_in'] = array( $current );
+	unset( $query['offset'] );
+
+	return $query;
+}
+add_filter( 'query_loop_block_query_vars', 'loopin_related_posts_query', 20, 2 );
