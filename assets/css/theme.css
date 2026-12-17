@@ -1413,7 +1413,7 @@ body.blog:not(.paged) .loopin-blog-grid > .wp-block-post:first-child {
 
 .loopin-field__phone {
 	display: grid;
-	grid-template-columns: 116px minmax(0, 1fr);
+	grid-template-columns: 92px minmax(0, 1fr);
 	gap: 8px;
 }
 

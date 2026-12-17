@@ -136,8 +136,8 @@ function loopin_contact_form_shortcode() {
 			<label for="loopin-phone"><?php esc_html_e( 'Phone', 'loopin' ); ?></label>
 			<div class="loopin-field__phone">
 				<select name="loopin_phone_code" aria-label="<?php esc_attr_e( 'Country code', 'loopin' ); ?>">
-					<?php foreach ( loopin_phone_codes() as $code => $label ) : ?>
-						<option value="<?php echo esc_attr( $code ); ?>"><?php echo esc_html( $label ); ?></option>
+					<?php foreach ( loopin_phone_codes() as $code => $label ) : // Shows just the code, e.g. +91. ?>
+						<option value="<?php echo esc_attr( $code ); ?>" title="<?php echo esc_attr( $label ); ?>"><?php echo esc_html( $code ); ?></option>
 					<?php endforeach; ?>
 				</select>
 				<input id="loopin-phone" name="loopin_phone" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="20" placeholder="98765 43210" required>
