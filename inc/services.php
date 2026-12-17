@@ -50,7 +50,7 @@ function loopin_services() {
 			'summary' => 'Fast, modern, responsive websites built for clarity and conversion, and easy for your team to update.',
 		),
 		'advertisement-commercials' => array(
-			'name'    => 'Advertisement Commercials',
+			'name'    => 'Ad Commercials',
 			'summary' => 'Script-to-screen commercial video production for digital, connected TV and social media placements.',
 		),
 		'spotify-ads'               => array(
