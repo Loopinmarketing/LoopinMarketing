@@ -9,7 +9,7 @@
  * @package LoopIn
  */
 
-$loopin_featured = array( 'social-media-marketing', 'meta-ads', 'google-ads', 'seo', 'branding', 'website-development' );
+$loopin_featured = array( 'social-media-marketing', 'meta-ads', 'google-ads', 'seo', 'chatgpt-ads', 'website-development' );
 $loopin_all      = loopin_services();
 ?>
 <!-- wp:group {"align":"full","className":"loopin-section loopin-overview","layout":{"type":"constrained"}} -->

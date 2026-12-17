@@ -33,9 +33,9 @@ function loopin_services() {
 			'name'    => 'SEO',
 			'summary' => 'Technical fixes, keyword strategy and useful content that grow your organic traffic month after month.',
 		),
-		'branding'                  => array(
-			'name'    => 'Branding',
-			'summary' => 'Visual identity, brand positioning and clear guidelines that set your business apart from competitors.',
+		'chatgpt-ads'               => array(
+			'name'    => 'ChatGPT Ads',
+			'summary' => 'Sponsored placements inside ChatGPT conversations that put your brand in front of people actively asking about what you offer.',
 		),
 		'content-creation'          => array(
 			'name'    => 'Content Creation',
