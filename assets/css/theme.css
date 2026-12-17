@@ -660,3 +660,103 @@ textarea {
 		align-items: flex-start;
 	}
 }
+
+/* ==========================================================================
+   Inner page intro (Services, Blogs, Contact, ...)
+   ========================================================================== */
+
+.loopin-page-intro .loopin-page-intro__inner > * {
+	max-width: 760px;
+}
+
+.loopin-page-intro h1 {
+	margin-top: 16px;
+	margin-bottom: 0;
+	font-size: var(--wp--preset--font-size--xx-large);
+	letter-spacing: -1px;
+}
+
+.loopin-page-intro__text {
+	margin-top: 20px;
+	margin-bottom: 0;
+	max-width: 560px !important;
+	font-size: var(--wp--preset--font-size--medium);
+}
+
+/* ==========================================================================
+   Services page: numbered list 01-10
+   ========================================================================== */
+
+.loopin-services__list > * + * {
+	margin-block-start: 0;
+}
+
+.loopin-services__row {
+	display: grid;
+	grid-template-columns: 64px minmax(180px, 3fr) minmax(0, 5fr) auto;
+	gap: var(--wp--preset--spacing--40);
+	align-items: center;
+	padding: 28px 0;
+	border-bottom: 1px solid var(--wp--preset--color--border);
+}
+
+.loopin-services__row > * {
+	margin: 0 !important;
+}
+
+.loopin-services__number {
+	color: var(--wp--preset--color--gold);
+	font-size: var(--wp--preset--font-size--label);
+	font-weight: 600;
+	letter-spacing: 0.08em;
+}
+
+.loopin-services__name {
+	font-size: var(--wp--preset--font-size--headline);
+	letter-spacing: -0.25px;
+}
+
+.loopin-services__summary {
+	max-width: 520px;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.6;
+}
+
+.loopin-services__row .loopin-more {
+	justify-self: end;
+}
+
+/* Tablets: name and summary stacked in one column */
+@media (max-width: 959px) {
+	.loopin-services__row {
+		grid-template-columns: 48px minmax(0, 1fr) auto;
+		grid-template-areas:
+			"num name more"
+			"num summary more";
+		row-gap: 6px;
+		align-items: start;
+	}
+
+	.loopin-services__number { grid-area: num; padding-top: 6px; }
+	.loopin-services__name { grid-area: name; }
+	.loopin-services__summary { grid-area: summary; }
+	.loopin-services__row .loopin-more { grid-area: more; align-self: center; }
+}
+
+/* Phones: everything in one column, "Learn More" underneath */
+@media (max-width: 599px) {
+	.loopin-services__row {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas:
+			"num"
+			"name"
+			"summary"
+			"more";
+		row-gap: 8px;
+		padding: 24px 0;
+	}
+
+	.loopin-services__number { padding-top: 0; }
+	.loopin-services__name { font-size: var(--wp--preset--font-size--title); }
+	.loopin-services__row .loopin-more { justify-self: start; margin-top: 4px !important; }
+}
