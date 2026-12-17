@@ -9,7 +9,24 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LOOPIN_VERSION', '0.4.1' );
+define( 'LOOPIN_VERSION', '0.5.0' );
+
+require_once get_theme_file_path( 'inc/services.php' );
+
+/**
+ * "LoopIn sections" group in the editor's + (Patterns) menu, so the client can
+ * add the site's ready-made sections to any page.
+ */
+function loopin_register_pattern_category() {
+	register_block_pattern_category(
+		'loopin',
+		array(
+			'label'       => __( 'LoopIn sections', 'loopin' ),
+			'description' => __( 'Ready-made LoopIn Marketing sections.', 'loopin' ),
+		)
+	);
+}
+add_action( 'init', 'loopin_register_pattern_category', 9 );
 
 /**
  * Google Fonts used by the design: Mulish (headings), Instrument Sans (text),

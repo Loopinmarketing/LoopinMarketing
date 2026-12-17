@@ -9,18 +9,7 @@
  * @package LoopIn
  */
 
-$loopin_services = array(
-	'social-media-marketing'    => 'Social Media Marketing',
-	'meta-ads'                  => 'Meta Ads',
-	'google-ads'                => 'Google Ads',
-	'seo'                       => 'SEO',
-	'branding'                  => 'Branding',
-	'content-creation'          => 'Content Creation',
-	'linkedin-marketing'        => 'LinkedIn Marketing',
-	'website-development'       => 'Website Development',
-	'advertisement-commercials' => 'Advertisement Commercials',
-	'spotify-ads'               => 'Spotify Ads',
-);
+$loopin_services = loopin_services();
 ?>
 <!-- wp:group {"className":"loopin-footer","layout":{"type":"constrained"}} -->
 <div class="wp-block-group loopin-footer"><!-- wp:columns {"align":"wide","className":"loopin-footer__columns"} -->
@@ -64,8 +53,8 @@ $loopin_services = array(
 <!-- /wp:heading -->
 
 <!-- wp:list {"className":"loopin-footer__links"} -->
-<ul class="wp-block-list loopin-footer__links"><?php foreach ( $loopin_services as $loopin_slug => $loopin_name ) : ?><!-- wp:list-item -->
-<li><a href="<?php echo esc_url( home_url( '/services/' . $loopin_slug . '/' ) ); ?>"><?php echo esc_html( $loopin_name ); ?></a></li>
+<ul class="wp-block-list loopin-footer__links"><?php foreach ( $loopin_services as $loopin_slug => $loopin_service ) : ?><!-- wp:list-item -->
+<li><a href="<?php echo esc_url( loopin_service_url( $loopin_slug ) ); ?>"><?php echo esc_html( $loopin_service['name'] ); ?></a></li>
 <!-- /wp:list-item --><?php endforeach; ?></ul>
 <!-- /wp:list --></div>
 <!-- /wp:column -->
