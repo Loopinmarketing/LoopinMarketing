@@ -13,8 +13,8 @@ $loopin_services = loopin_services();
 ?>
 <!-- wp:group {"className":"loopin-footer","layout":{"type":"constrained"}} -->
 <div class="wp-block-group loopin-footer"><!-- wp:columns {"align":"wide","className":"loopin-footer__columns"} -->
-<div class="wp-block-columns alignwide loopin-footer__columns"><!-- wp:column {"width":"34%","className":"loopin-footer__about"} -->
-<div class="wp-block-column loopin-footer__about" style="flex-basis:34%"><!-- wp:paragraph {"className":"loopin-logo"} -->
+<div class="wp-block-columns alignwide loopin-footer__columns"><!-- wp:column {"width":"30%","className":"loopin-footer__about"} -->
+<div class="wp-block-column loopin-footer__about" style="flex-basis:30%"><!-- wp:paragraph {"className":"loopin-logo"} -->
 <p class="loopin-logo"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img class="loopin-logo__mark" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/logo-mark.svg' ) ); ?>" alt="" width="44" height="22"><strong>LOOPIN</strong> MARKETING</a></p>
 <!-- /wp:paragraph -->
 
@@ -23,8 +23,8 @@ $loopin_services = loopin_services();
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
-<!-- wp:column {"width":"18%"} -->
-<div class="wp-block-column" style="flex-basis:18%"><!-- wp:heading {"level":2,"className":"loopin-footer__heading"} -->
+<!-- wp:column {"width":"16%"} -->
+<div class="wp-block-column" style="flex-basis:16%"><!-- wp:heading {"level":2,"className":"loopin-footer__heading"} -->
 <h2 class="wp-block-heading loopin-footer__heading">Navigation</h2>
 <!-- /wp:heading -->
 
@@ -59,8 +59,8 @@ $loopin_services = loopin_services();
 <!-- /wp:list --></div>
 <!-- /wp:column -->
 
-<!-- wp:column {"width":"24%"} -->
-<div class="wp-block-column" style="flex-basis:24%"><!-- wp:heading {"level":2,"className":"loopin-footer__heading"} -->
+<!-- wp:column {"width":"30%"} -->
+<div class="wp-block-column" style="flex-basis:30%"><!-- wp:heading {"level":2,"className":"loopin-footer__heading"} -->
 <h2 class="wp-block-heading loopin-footer__heading">Contact</h2>
 <!-- /wp:heading -->
 

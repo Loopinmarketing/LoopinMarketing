@@ -1541,3 +1541,8 @@ body.blog:not(.paged) .loopin-blog-grid > .wp-block-post:first-child {
 .loopin-footer .loopin-social svg {
 	fill: currentColor;
 }
+
+/* Keep the email address on one line in the footer */
+.loopin-footer__links a[href^="mailto:"] {
+	white-space: nowrap;
+}
