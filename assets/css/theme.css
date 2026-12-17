@@ -1546,3 +1546,28 @@ body.blog:not(.paged) .loopin-blog-grid > .wp-block-post:first-child {
 .loopin-footer__links a[href^="mailto:"] {
 	white-space: nowrap;
 }
+
+/* ==========================================================================
+   Plain pages (Privacy Policy, Terms of Use, ...)
+   ========================================================================== */
+
+.loopin-page-intro .loopin-page-title {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--xx-large);
+	letter-spacing: -1px;
+}
+
+.loopin-page-body .loopin-prose {
+	margin-top: 0 !important;
+}
+
+/* No large intro paragraph on plain pages */
+.loopin-page-body .loopin-prose > p:first-child {
+	color: var(--wp--preset--color--muted);
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.loopin-prose h2 {
+	padding-top: 8px;
+	font-size: var(--wp--preset--font-size--title);
+}
