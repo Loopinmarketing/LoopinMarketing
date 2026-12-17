@@ -1,0 +1,2 @@
+# Hide git and other dot files (the theme folder is a git clone on the server).
+RedirectMatch 404 /\.(git|gitignore|gitattributes|htaccess)
