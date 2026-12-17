@@ -29,17 +29,7 @@
 
 <!-- wp:query {"queryId":11,"query":{"perPage":3,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":false},"align":"wide","className":"loopin-latest__query"} -->
 <div class="wp-block-query alignwide loopin-latest__query"><!-- wp:post-template {"className":"loopin-post-grid","layout":{"type":"grid","columnCount":3}} -->
-<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"4/3","className":"loopin-card__image"} /-->
-
-<!-- wp:group {"className":"loopin-card__meta","layout":{"type":"flex","flexWrap":"wrap"}} -->
-<div class="wp-block-group loopin-card__meta"><!-- wp:post-terms {"term":"category","className":"loopin-card__category"} /-->
-
-<!-- wp:post-date /--></div>
-<!-- /wp:group -->
-
-<!-- wp:post-title {"level":3,"isLink":true,"className":"loopin-card__title"} /-->
-
-<!-- wp:post-excerpt {"excerptLength":22,"className":"loopin-card__excerpt"} /-->
+<?php echo loopin_post_card_blocks( 3 ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 <!-- /wp:post-template -->
 
 <!-- wp:query-no-results -->
