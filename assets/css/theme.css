@@ -645,16 +645,26 @@ textarea {
 	border: 1px solid var(--wp--preset--color--border);
 	border-radius: 4px;
 	outline: none;
-	transition: opacity 750ms ease-out, transform 350ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 250ms ease-out, box-shadow 350ms ease-out;
+	transition: opacity 750ms ease-out, transform 300ms cubic-bezier(0.2, 0, 0, 1), border-color 300ms ease-out;
 }
 
-/* Pop up when hovered, tapped or focused */
+/* Small lift and gold edge when hovered or tapped, like the rest of the site */
 .loopin-why .loopin-why__card:hover,
 .loopin-why .loopin-why__card:focus,
 .loopin-why .loopin-why__card:active {
-	transform: translateY(-8px) scale(1.03);
+	transform: translateY(-4px);
 	border-color: var(--wp--preset--color--gold);
-	box-shadow: 0 16px 40px rgba(245, 197, 24, 0.14);
+}
+
+.loopin-why__card .loopin-why__title,
+.loopin-trust__title {
+	transition: color 200ms ease-out;
+}
+
+.loopin-why__card:hover .loopin-why__title,
+.loopin-why__card:focus .loopin-why__title,
+.loopin-trust__item:hover .loopin-trust__title {
+	color: var(--wp--preset--color--gold);
 }
 
 .loopin-why__card p.loopin-steps__number {
@@ -677,7 +687,8 @@ textarea {
 @media (prefers-reduced-motion: reduce) {
 	.loopin-why .loopin-why__card:hover,
 	.loopin-why .loopin-why__card:focus,
-	.loopin-why .loopin-why__card:active {
+	.loopin-why .loopin-why__card:active,
+	.loopin-trust__item:hover {
 		transform: none;
 	}
 }
@@ -705,6 +716,11 @@ textarea {
 .loopin-trust__item {
 	padding-left: 20px;
 	border-left: 2px solid var(--wp--preset--color--gold);
+	transition: transform 300ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.loopin-trust__item:hover {
+	transform: translateY(-4px);
 }
 
 .loopin-trust__title {

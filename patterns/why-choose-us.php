@@ -4,7 +4,7 @@
  * Slug: loopin/why-choose-us
  * Categories: loopin
  * Keywords: why, benefits, features, reasons
- * Description: Gold label, heading, intro and three numbered reasons as cards that pop up on hover or tap.
+ * Description: Gold label, heading, intro and three numbered reason cards with a small lift on hover or tap.
  *
  * @package Loopin
  */
