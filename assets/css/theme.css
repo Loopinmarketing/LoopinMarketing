@@ -2540,3 +2540,21 @@ html.loopin-promo-open .loopin-wa {
 html.loopin-scrolled .loopin-header {
 	background-color: var(--wp--preset--color--black);
 }
+
+/* Clickable service rows: the "Learn More" link must never get a transform,
+   otherwise its full-row click area shrinks to the link itself on hover.
+   The arrow nudge uses padding instead. */
+.loopin-service-row .loopin-more a,
+.loopin-services__row .loopin-more a,
+.loopin-service-row:hover .loopin-more a,
+.loopin-services__row:hover .loopin-more a,
+.loopin-service-row .loopin-more a:hover,
+.loopin-services__row .loopin-more a:hover {
+	transform: none !important;
+	transition: padding-left 200ms ease-out, color 150ms ease-out;
+}
+
+.loopin-service-row:hover .loopin-more a,
+.loopin-services__row:hover .loopin-more a {
+	padding-left: 6px;
+}
