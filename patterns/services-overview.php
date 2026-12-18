@@ -78,7 +78,7 @@ $loopin_all = loopin_services();
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"loopin-service-row__summary"} -->
-<p class="loopin-service-row__summary">Includes SEO, Google Ads, LinkedIn Marketing, AD Commercials and Spotify Ads.</p>
+<p class="loopin-service-row__summary">Includes SEO, Google Ads, LinkedIn Marketing, Spotify Ads and Influencer Marketing.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 

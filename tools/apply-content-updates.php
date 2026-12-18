@@ -6,6 +6,7 @@
  * - Removes em dashes from SEO descriptions.
  * - Content Creation page -> Video Production (/services/video-production/).
  * - Ad Commercials -> AD Commercials.
+ * - AD Commercials page -> Influencer Marketing (/services/influencer-marketing/), 18 Dec 2026.
  *
  * Run on the server, from the WordPress folder:
  *   wp eval-file wp-content/themes/loopin/tools/apply-content-updates.php
@@ -98,6 +99,29 @@ if ( $loopin_ad && false !== strpos( $loopin_ad->post_title . $loopin_ad->post_c
 	);
 	update_post_meta( $loopin_ad->ID, 'rank_math_title', 'AD Commercials in Chennai | Loopin Marketing' );
 	WP_CLI::log( 'Ad Commercials page is now AD Commercials.' );
+	++$loopin_changed;
+}
+
+// 4b. AD Commercials page -> Influencer Marketing (client request). Old address redirects in inc/performance.php.
+$loopin_adc = get_page_by_path( 'services/advertisement-commercials' );
+if ( $loopin_adc && ! get_page_by_path( 'services/influencer-marketing' ) ) {
+	$loopin_services = loopin_services();
+	$loopin_number   = array_search( 'influencer-marketing', array_keys( $loopin_services ), true ) + 1;
+	wp_update_post(
+		wp_slash(
+			array(
+				'ID'           => $loopin_adc->ID,
+				'post_title'   => 'Influencer Marketing',
+				'post_name'    => 'influencer-marketing',
+				'post_excerpt' => $loopin_services['influencer-marketing']['summary'],
+				'post_content' => loopin_service_page_content( 'influencer-marketing', $loopin_number ),
+			)
+		)
+	);
+	update_post_meta( $loopin_adc->ID, 'rank_math_title', 'Influencer Marketing Agency in Chennai | Loopin Marketing' );
+	update_post_meta( $loopin_adc->ID, 'rank_math_description', $loopin_services['influencer-marketing']['summary'] );
+	update_post_meta( $loopin_adc->ID, 'rank_math_focus_keyword', 'influencer marketing agency in chennai' );
+	WP_CLI::log( 'AD Commercials page is now Influencer Marketing: ' . get_permalink( $loopin_adc->ID ) );
 	++$loopin_changed;
 }
 

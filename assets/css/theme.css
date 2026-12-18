@@ -556,6 +556,17 @@ textarea {
 	vertical-align: 3px;
 }
 
+/* Blogs page: short gold tagline under the intro */
+.loopin-page-intro .loopin-page-intro__tagline {
+	margin-top: 20px;
+	margin-bottom: 0;
+	color: var(--wp--preset--color--gold);
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--title);
+	font-weight: 600;
+	letter-spacing: 0.02em;
+}
+
 /* ---------- How we work (Home) ---------- */
 
 .loopin-process__intro {

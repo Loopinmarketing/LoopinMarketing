@@ -49,9 +49,9 @@ function loopin_services() {
 			'name'    => 'Website Development',
 			'summary' => 'Fast, modern, responsive websites built for clarity and conversion, and easy for your team to update.',
 		),
-		'advertisement-commercials' => array(
-			'name'    => 'AD Commercials',
-			'summary' => 'Script-to-screen commercial video production for digital, connected TV and social media placements.',
+		'influencer-marketing'      => array(
+			'name'    => 'Influencer Marketing',
+			'summary' => 'Creator partnerships on Instagram and YouTube that put your brand in front of engaged audiences through people they already trust.',
 		),
 		'spotify-ads'               => array(
 			'name'    => 'Spotify Ads',

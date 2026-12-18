@@ -12,15 +12,19 @@
 <!-- wp:group {"align":"full","className":"loopin-section loopin-page-intro","layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull loopin-section loopin-page-intro"><!-- wp:group {"align":"wide","className":"loopin-page-intro__inner","layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide loopin-page-intro__inner"><!-- wp:paragraph {"className":"is-style-label"} -->
-<p class="is-style-label">Journal &amp; Perspectives</p>
+<p class="is-style-label">The Loopin Blog</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1} -->
-<h1 class="wp-block-heading">Insights on <em>Digital Growth</em></h1>
+<h1 class="wp-block-heading">Stories, Ideas &amp; <em>Perspectives.</em></h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"loopin-page-intro__text"} -->
-<p class="loopin-page-intro__text">Practical notes on paid acquisition, search strategy, brand positioning, and modern web architecture.</p>
+<p class="loopin-page-intro__text">Discover interesting articles, fresh ideas, useful insights and perspectives on topics that matter. Explore new thoughts, learn something different and stay curious.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"loopin-page-intro__tagline"} -->
+<p class="loopin-page-intro__tagline">Read. Explore. Discover.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->

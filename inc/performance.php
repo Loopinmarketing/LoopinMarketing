@@ -55,7 +55,8 @@ function loopin_old_url_redirects() {
 	}
 	$path = isset( $_SERVER['REQUEST_URI'] ) ? wp_parse_url( esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ), PHP_URL_PATH ) : '';
 	$map  = array(
-		'/services/content-creation' => '/services/video-production/',
+		'/services/content-creation'         => '/services/video-production/',
+		'/services/advertisement-commercials' => '/services/influencer-marketing/',
 	);
 	$path = untrailingslashit( (string) $path );
 	if ( isset( $map[ $path ] ) ) {
