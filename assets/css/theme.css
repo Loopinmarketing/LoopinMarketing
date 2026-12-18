@@ -2968,3 +2968,83 @@ html.loopin-scrolled .loopin-header {
 	outline: 2px solid var(--wp--preset--color--gold);
 	outline-offset: 2px;
 }
+
+/* ==========================================================================
+   Stacked logo (client request, 18 Dec 2026): LOOPIN on top, MARKETING in a
+   gold bar of the same width underneath, in the header and footer
+   ========================================================================== */
+
+.loopin-logo a {
+	gap: 12px;
+	letter-spacing: 0;
+}
+
+.loopin-logo__mark {
+	width: 56px;
+}
+
+.loopin-logo__text {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: stretch;
+	line-height: 1;
+}
+
+.loopin-logo .loopin-logo__name {
+	color: var(--wp--preset--color--white);
+	font-size: 26px;
+	font-weight: 800;
+	letter-spacing: 0.08em;
+	line-height: 1;
+}
+
+/* MARKETING: letters spread across the full width of LOOPIN */
+.loopin-logo__sub {
+	display: flex;
+	justify-content: space-between;
+	margin-top: 5px;
+	padding: 3px 5px 2px;
+	background: var(--wp--preset--color--gold);
+	border-radius: 2px;
+}
+
+.loopin-logo .loopin-logo__sub span {
+	color: var(--wp--preset--color--black);
+	font-size: 9px;
+	font-weight: 800;
+	line-height: 1.2;
+}
+
+/* Tablets */
+@media (min-width: 600px) and (max-width: 1023px) {
+	.loopin-logo__mark {
+		width: 46px;
+	}
+
+	.loopin-logo .loopin-logo__name {
+		font-size: 22px;
+	}
+
+	.loopin-logo .loopin-logo__sub span {
+		font-size: 8px;
+	}
+}
+
+/* Phones */
+@media (max-width: 599px) {
+	.loopin-logo a {
+		gap: 10px;
+	}
+
+	.loopin-logo__mark {
+		width: 46px;
+	}
+
+	.loopin-logo .loopin-logo__name {
+		font-size: 22px;
+	}
+
+	.loopin-logo .loopin-logo__sub span {
+		font-size: 8px;
+	}
+}

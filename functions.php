@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LOOPIN_VERSION', '0.20.0' );
+define( 'LOOPIN_VERSION', '0.21.0' );
 
 require_once get_theme_file_path( 'inc/services.php' );
 require_once get_theme_file_path( 'inc/blog.php' );
@@ -20,6 +20,7 @@ require_once get_theme_file_path( 'inc/performance.php' );
 require_once get_theme_file_path( 'inc/offer-popup.php' );
 require_once get_theme_file_path( 'inc/whatsapp-button.php' );
 require_once get_theme_file_path( 'inc/home-faq.php' );
+require_once get_theme_file_path( 'inc/logo.php' );
 
 /**
  * "Loopin sections" group in the editor's + (Patterns) menu, so the client can
