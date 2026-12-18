@@ -2574,3 +2574,16 @@ html.loopin-scrolled .loopin-header {
 		font-size: 16px;
 	}
 }
+
+/* Service boxes: no gold outline after a mouse click or tap (client request).
+   Keyboard users (Tab key) still see where they are. */
+.loopin-service-row:focus-within,
+.loopin-services__row:focus-within {
+	outline: none;
+}
+
+.loopin-service-row:has(a:focus-visible),
+.loopin-services__row:has(a:focus-visible) {
+	outline: 2px solid var(--wp--preset--color--gold);
+	outline-offset: 2px;
+}
