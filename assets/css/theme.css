@@ -2968,3 +2968,99 @@ html.loopin-scrolled .loopin-header {
 	outline: 2px solid var(--wp--preset--color--gold);
 	outline-offset: 2px;
 }
+
+/* ==========================================================================
+   Logo like the brand artwork (client request, 18 Dec 2026):
+   LOOPIN, with a smaller spaced-out MARKETING centred underneath,
+   and a soft light flowing around the infinity mark
+   ========================================================================== */
+
+.loopin-logo a {
+	gap: 12px;
+	letter-spacing: 0;
+}
+
+svg.loopin-logo__mark {
+	display: block;
+	width: 56px;
+	height: auto;
+	overflow: visible;
+}
+
+.loopin-logo__text {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+	line-height: 1;
+}
+
+.loopin-logo .loopin-logo__name {
+	color: var(--wp--preset--color--white);
+	font-size: 24px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	line-height: 1;
+}
+
+.loopin-logo .loopin-logo__sub {
+	margin-top: 5px;
+	margin-right: -0.42em; /* balance the spacing after the last letter */
+	color: var(--wp--preset--color--white);
+	font-size: 9.5px;
+	font-weight: 600;
+	letter-spacing: 0.42em;
+	line-height: 1;
+}
+
+/* The flowing light */
+.loopin-logo__glow {
+	stroke: #fff6c8;
+	stroke-dasharray: 14 86;
+	stroke-dashoffset: 0;
+	opacity: 0.85;
+	animation: loopin-logo-flow 3.2s linear infinite;
+}
+
+@keyframes loopin-logo-flow {
+	to { stroke-dashoffset: -100; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.loopin-logo__glow {
+		display: none;
+	}
+}
+
+/* Tablets */
+@media (min-width: 600px) and (max-width: 1023px) {
+	svg.loopin-logo__mark {
+		width: 46px;
+	}
+
+	.loopin-logo .loopin-logo__name {
+		font-size: 21px;
+	}
+
+	.loopin-logo .loopin-logo__sub {
+		font-size: 8.5px;
+	}
+}
+
+/* Phones */
+@media (max-width: 599px) {
+	.loopin-logo a {
+		gap: 10px;
+	}
+
+	svg.loopin-logo__mark {
+		width: 46px;
+	}
+
+	.loopin-logo .loopin-logo__name {
+		font-size: 21px;
+	}
+
+	.loopin-logo .loopin-logo__sub {
+		font-size: 8.5px;
+	}
+}

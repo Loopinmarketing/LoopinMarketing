@@ -15,7 +15,7 @@ $loopin_services = loopin_services();
 <div class="wp-block-group loopin-footer"><!-- wp:columns {"align":"wide","className":"loopin-footer__columns"} -->
 <div class="wp-block-columns alignwide loopin-footer__columns"><!-- wp:column {"width":"30%","className":"loopin-footer__about"} -->
 <div class="wp-block-column loopin-footer__about" style="flex-basis:30%"><!-- wp:paragraph {"className":"loopin-logo"} -->
-<p class="loopin-logo"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img class="loopin-logo__mark" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/logo-mark.svg' ) ); ?>" alt="" width="44" height="22"><strong>LOOPIN</strong> MARKETING</a></p>
+<p class="loopin-logo"><?php echo loopin_logo_html( 'f' ); // phpcs:ignore WordPress.Security.EscapeOutput -- built and escaped in inc/logo.php. ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"loopin-footer__text"} -->

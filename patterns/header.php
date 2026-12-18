@@ -14,7 +14,7 @@ $loopin_home = home_url( '/' );
 <!-- wp:group {"tagName":"div","className":"loopin-header","layout":{"type":"constrained"}} -->
 <div class="wp-block-group loopin-header"><!-- wp:group {"align":"wide","className":"loopin-header__inner","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group alignwide loopin-header__inner"><!-- wp:paragraph {"className":"loopin-logo"} -->
-<p class="loopin-logo"><a href="<?php echo esc_url( $loopin_home ); ?>"><img class="loopin-logo__mark" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/logo-mark.svg' ) ); ?>" alt="" width="44" height="22"><strong>LOOPIN</strong> MARKETING</a></p>
+<p class="loopin-logo"><?php echo loopin_logo_html( 'h' ); // phpcs:ignore WordPress.Security.EscapeOutput -- built and escaped in inc/logo.php. ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:navigation {"overlayMenu":"mobile","overlayBackgroundColor":"black","overlayTextColor":"white","className":"loopin-nav","layout":{"type":"flex","justifyContent":"center"}} -->
