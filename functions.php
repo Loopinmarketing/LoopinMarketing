@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LOOPIN_VERSION', '0.17.6' );
+define( 'LOOPIN_VERSION', '0.17.7' );
 
 require_once get_theme_file_path( 'inc/services.php' );
 require_once get_theme_file_path( 'inc/blog.php' );
