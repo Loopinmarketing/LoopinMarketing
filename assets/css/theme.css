@@ -2435,3 +2435,84 @@ html.loopin-promo-open .loopin-wa {
 		animation: none;
 	}
 }
+
+/* ==========================================================================
+   Back links as buttons ("← All Services", "← Back to Blogs")
+   ========================================================================== */
+
+.loopin-back {
+	margin-bottom: 28px;
+	font-size: 16px;
+}
+
+.loopin-back a {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 11px 20px;
+	border: 1px solid var(--wp--preset--color--border-strong);
+	border-radius: 999px;
+	color: var(--wp--preset--color--white);
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	transition: border-color 200ms ease-out, color 200ms ease-out, background-color 200ms ease-out, transform 200ms ease-out;
+}
+
+.loopin-back a:hover,
+.loopin-back a:focus-visible {
+	border-color: var(--wp--preset--color--gold);
+	background-color: rgba(245, 197, 24, 0.08);
+	color: var(--wp--preset--color--gold);
+	text-decoration: none;
+	transform: translateX(-3px);
+}
+
+.loopin-back a:active {
+	transform: scale(0.96);
+}
+
+@media (max-width: 599px) {
+	.loopin-back a {
+		padding: 10px 18px;
+		font-size: 15px;
+	}
+}
+
+/* ==========================================================================
+   Whole service row is clickable (Home and Services page)
+   The "Learn More" link stretches over the full row.
+   ========================================================================== */
+
+.loopin-service-row,
+.loopin-services__row {
+	position: relative;
+	cursor: pointer;
+}
+
+.loopin-service-row .loopin-more a::after,
+.loopin-services__row .loopin-more a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+}
+
+/* Keyboard users see the whole row outlined */
+.loopin-service-row:focus-within,
+.loopin-services__row:focus-within {
+	outline: 2px solid var(--wp--preset--color--gold);
+	outline-offset: 2px;
+}
+
+.loopin-service-row .loopin-more a:focus-visible,
+.loopin-services__row .loopin-more a:focus-visible {
+	outline: none;
+}
+
+/* The arrow nudges when anywhere on the row is hovered */
+.loopin-service-row:hover .loopin-more a,
+.loopin-services__row:hover .loopin-more a {
+	color: var(--wp--preset--color--gold-soft);
+	transform: translateX(4px);
+}
