@@ -6,7 +6,7 @@
  * Keywords: blog, posts, news, latest
  * Description: The 3 newest blog posts, updated automatically. Hidden while there are no posts.
  *
- * @package LoopIn
+ * @package Loopin
  */
 
 ?>

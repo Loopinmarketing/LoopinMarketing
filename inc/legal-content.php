@@ -8,7 +8,7 @@
  * Lines starting with "## " become headings, "- " become list items,
  * everything else becomes a paragraph.
  *
- * @package LoopIn
+ * @package Loopin
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -26,9 +26,9 @@ function loopin_privacy_lines() {
 
 	return array(
 		'Last updated: 17 December 2026',
-		'This Privacy Policy explains how LoopIn Marketing ("we", "us", "our") collects, uses and protects personal information when you visit loopinmarketing.com or contact us. We follow India’s Digital Personal Data Protection Act, 2023 and the Information Technology Act, 2000.',
+		'This Privacy Policy explains how Loopin Marketing ("we", "us", "our") collects, uses and protects personal information when you visit loopinmarketing.com or contact us. We follow India’s Digital Personal Data Protection Act, 2023 and the Information Technology Act, 2000.',
 		'## 1. Who we are',
-		'LoopIn Marketing is a digital marketing agency based in Chennai, Tamil Nadu, India. You can reach us at ' . $email . ' or ' . $phone . '.',
+		'Loopin Marketing is a digital marketing agency based in Chennai, Tamil Nadu, India. You can reach us at ' . $email . ' or ' . $phone . '.',
 		'## 2. Information we collect',
 		'When you fill in our contact form, we collect:',
 		'- Your name, email address and phone number',
@@ -45,7 +45,7 @@ function loopin_privacy_lines() {
 		'## 5. Where your information is stored',
 		'- Contact form messages are stored in our website’s database, hosted by Hostinger',
 		'- A copy of each message is emailed to our inbox, provided by Google (Gmail)',
-		'Only authorised LoopIn Marketing team members can access them.',
+		'Only authorised Loopin Marketing team members can access them.',
 		'## 6. Third-party services',
 		'- Hostinger hosts this website',
 		'- Google provides our email and the fonts used on this website; your browser loads these fonts from Google’s servers, which receive your IP address',
@@ -69,7 +69,7 @@ function loopin_privacy_lines() {
 		'## 12. Changes to this policy',
 		'We may update this policy from time to time. The latest version will always be on this page, with the date it was last updated.',
 		'## 13. Contact us',
-		'For any question or complaint about your personal information, contact LoopIn Marketing at ' . $email . ' or ' . $phone . '.',
+		'For any question or complaint about your personal information, contact Loopin Marketing at ' . $email . ' or ' . $phone . '.',
 	);
 }
 
@@ -84,9 +84,9 @@ function loopin_terms_lines() {
 
 	return array(
 		'Last updated: 17 December 2026',
-		'These Terms of Use apply to your use of loopinmarketing.com, run by LoopIn Marketing, Chennai, India. By using this website, you agree to these terms. If you do not agree, please do not use the website.',
+		'These Terms of Use apply to your use of loopinmarketing.com, run by Loopin Marketing, Chennai, India. By using this website, you agree to these terms. If you do not agree, please do not use the website.',
 		'## 1. About this website',
-		'This website gives general information about LoopIn Marketing and our digital marketing services. Any work we do for you is covered by a separate proposal or agreement, which takes priority over these terms.',
+		'This website gives general information about Loopin Marketing and our digital marketing services. Any work we do for you is covered by a separate proposal or agreement, which takes priority over these terms.',
 		'## 2. No guaranteed results',
 		'Marketing results depend on many factors outside our control, such as platform changes, competition and budgets. Information on this website, including our blog, is for general guidance only and is not a promise of specific results.',
 		'## 3. Using this website',
@@ -95,13 +95,13 @@ function loopin_terms_lines() {
 		'- Try to break, overload or gain unauthorised access to the website',
 		'- Send spam, false information or harmful content through our contact form',
 		'## 4. Our content',
-		'The text, design, logo, images and other content on this website belong to LoopIn Marketing or are used with permission. You may share links to our pages, but you may not copy or reuse our content for commercial purposes without our written permission.',
+		'The text, design, logo, images and other content on this website belong to Loopin Marketing or are used with permission. You may share links to our pages, but you may not copy or reuse our content for commercial purposes without our written permission.',
 		'## 5. Blog articles',
 		'Our blog articles share general ideas and experience. They are not professional, legal or financial advice. Please get advice that fits your own situation before making decisions.',
 		'## 6. Links to other websites',
 		'Our website may link to other websites, such as Instagram and LinkedIn. We are not responsible for their content or how they handle your information.',
 		'## 7. Limitation of liability',
-		'We work hard to keep this website accurate and available, but we cannot promise it will always be error-free or uninterrupted. To the extent allowed by law, LoopIn Marketing is not liable for any loss arising from your use of this website.',
+		'We work hard to keep this website accurate and available, but we cannot promise it will always be error-free or uninterrupted. To the extent allowed by law, Loopin Marketing is not liable for any loss arising from your use of this website.',
 		'## 8. Privacy',
 		'How we handle your personal information is explained in our Privacy Policy.',
 		'## 9. Changes to these terms',
@@ -109,7 +109,7 @@ function loopin_terms_lines() {
 		'## 10. Governing law',
 		'These terms are governed by the laws of India. Any dispute will be handled by the courts in Chennai, Tamil Nadu.',
 		'## 11. Contact us',
-		'Questions about these terms? Contact LoopIn Marketing at ' . $email . ' or ' . $phone . '.',
+		'Questions about these terms? Contact Loopin Marketing at ' . $email . ' or ' . $phone . '.',
 	);
 }
 

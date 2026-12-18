@@ -6,7 +6,7 @@
  * Keywords: intro, heading, title, header
  * Description: Top of an inner page: gold label, big heading with gold accent words and a short intro.
  *
- * @package LoopIn
+ * @package Loopin
  */
 
 ?>

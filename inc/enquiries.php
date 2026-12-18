@@ -4,7 +4,7 @@
  * Enquiries are private (never shown on the website) and cannot be created by
  * hand, only by the Contact form.
  *
- * @package LoopIn
+ * @package Loopin
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -125,7 +125,7 @@ function loopin_enquiry_meta_box_html( $post ) {
 		} elseif ( '_loopin_phone' === $key && $value ) {
 			$value_html = sprintf( '<a href="tel:%1$s">%2$s</a>', esc_attr( preg_replace( '/[^0-9+]/', '', $value ) ), esc_html( $value ) );
 		} else {
-			$value_html = nl2br( esc_html( '' !== $value ? $value : '—' ) );
+			$value_html = nl2br( esc_html( '' !== $value ? $value : 'Not given' ) );
 		}
 		printf( '<tr><th style="width:160px">%1$s</th><td>%2$s</td></tr>', esc_html( $label ), $value_html ); // phpcs:ignore WordPress.Security.EscapeOutput
 	}

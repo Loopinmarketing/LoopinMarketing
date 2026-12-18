@@ -6,7 +6,7 @@
  * Inserter: no
  * Description: All Services page sections in order. Used as the starting content of the Services page.
  *
- * @package LoopIn
+ * @package Loopin
  */
 
 ?>
@@ -21,7 +21,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"loopin-page-intro__text"} -->
-<p class="loopin-page-intro__text">Every engagement is tailored to your commercial goals—delivered in a clean, integrated discipline without unnecessary complexity.</p>
+<p class="loopin-page-intro__text">Every engagement is tailored to your commercial goals, delivered in a clean, integrated discipline without unnecessary complexity.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->

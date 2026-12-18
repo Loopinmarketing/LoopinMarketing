@@ -1,15 +1,15 @@
 <?php
 /**
- * LoopIn theme setup.
+ * Loopin theme setup.
  *
- * @package LoopIn
+ * @package Loopin
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LOOPIN_VERSION', '0.14.0' );
+define( 'LOOPIN_VERSION', '0.15.0' );
 
 require_once get_theme_file_path( 'inc/services.php' );
 require_once get_theme_file_path( 'inc/blog.php' );
@@ -17,17 +17,18 @@ require_once get_theme_file_path( 'inc/contact-details.php' );
 require_once get_theme_file_path( 'inc/enquiries.php' );
 require_once get_theme_file_path( 'inc/contact.php' );
 require_once get_theme_file_path( 'inc/performance.php' );
+require_once get_theme_file_path( 'inc/offer-popup.php' );
 
 /**
- * "LoopIn sections" group in the editor's + (Patterns) menu, so the client can
+ * "Loopin sections" group in the editor's + (Patterns) menu, so the client can
  * add the site's ready-made sections to any page.
  */
 function loopin_register_pattern_category() {
 	register_block_pattern_category(
 		'loopin',
 		array(
-			'label'       => __( 'LoopIn sections', 'loopin' ),
-			'description' => __( 'Ready-made LoopIn Marketing sections.', 'loopin' ),
+			'label'       => __( 'Loopin sections', 'loopin' ),
+			'description' => __( 'Ready-made Loopin Marketing sections.', 'loopin' ),
 		)
 	);
 }
@@ -69,6 +70,16 @@ function loopin_enqueue_assets() {
 		LOOPIN_VERSION
 	);
 	wp_enqueue_script(
+		'loopin-motion',
+		get_theme_file_uri( 'assets/js/motion.js' ),
+		array(),
+		LOOPIN_VERSION,
+		array(
+			'strategy'  => 'defer',
+			'in_footer' => true,
+		)
+	);
+	wp_enqueue_script(
 		'loopin-navigation',
 		get_theme_file_uri( 'assets/js/navigation.js' ),
 		array(),
@@ -82,7 +93,7 @@ function loopin_enqueue_assets() {
 add_action( 'wp_enqueue_scripts', 'loopin_enqueue_assets' );
 
 /**
- * Browser-tab icon: the gold LoopIn mark, until a Site Icon is set in
+ * Browser-tab icon: the gold Loopin mark, until a Site Icon is set in
  * Settings -> General (that one wins when it exists).
  */
 function loopin_favicon() {

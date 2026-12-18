@@ -5,7 +5,7 @@
  * Inserter: no
  * Description: Category (and other archive) pages: title, category buttons and the post grid.
  *
- * @package LoopIn
+ * @package Loopin
  */
 
 ?>

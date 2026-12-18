@@ -6,7 +6,7 @@
  * Block Types: core/template-part/header
  * Inserter: no
  *
- * @package LoopIn
+ * @package Loopin
  */
 
 $loopin_home = home_url( '/' );

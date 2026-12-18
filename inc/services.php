@@ -1,9 +1,9 @@
 <?php
 /**
- * The 10 LoopIn services: address (slug), name and one-line summary.
+ * The 10 Loopin services: address (slug), name and one-line summary.
  * Used by the footer, the Home page and the Services page patterns.
  *
- * @package LoopIn
+ * @package Loopin
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -37,9 +37,9 @@ function loopin_services() {
 			'name'    => 'ChatGPT Ads',
 			'summary' => 'Sponsored placements inside ChatGPT conversations that put your brand in front of people actively asking about what you offer.',
 		),
-		'content-creation'          => array(
-			'name'    => 'Content Creation',
-			'summary' => 'Photography, short-form video and copywriting crafted to inform, engage and convert.',
+		'video-production'          => array(
+			'name'    => 'Video Production',
+			'summary' => 'Brand films, reels, product and corporate videos, from planning and shooting to editing, made for social media and the web.',
 		),
 		'linkedin-marketing'        => array(
 			'name'    => 'LinkedIn Marketing',
@@ -50,7 +50,7 @@ function loopin_services() {
 			'summary' => 'Fast, modern, responsive websites built for clarity and conversion, and easy for your team to update.',
 		),
 		'advertisement-commercials' => array(
-			'name'    => 'Ad Commercials',
+			'name'    => 'AD Commercials',
 			'summary' => 'Script-to-screen commercial video production for digital, connected TV and social media placements.',
 		),
 		'spotify-ads'               => array(

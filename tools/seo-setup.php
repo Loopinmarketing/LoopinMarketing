@@ -9,7 +9,7 @@
  * Pages that already have a Rank Math title are skipped, so the client's SEO
  * edits are never overwritten. Add the word "force" at the end to reset them.
  *
- * @package LoopIn
+ * @package Loopin
  */
 
 if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
@@ -39,40 +39,40 @@ $loopin_trim = static function ( $text ) {
 // Path (or "home" for the front page) => title, description, focus keyword.
 $loopin_seo = array(
 	'home'           => array(
-		'LoopIn Marketing | Digital Marketing Agency in Chennai',
+		'Loopin Marketing | Digital Marketing Agency in Chennai',
 		'Chennai digital marketing agency for social media, Meta Ads, Google Ads, SEO, ChatGPT Ads and websites. Clear strategy, honest reporting, real growth.',
 		'digital marketing agency in chennai',
 	),
 	'services'       => array(
-		'Digital Marketing Services in Chennai | LoopIn Marketing',
-		'Social media, Meta Ads, Google Ads, SEO, ChatGPT Ads, content, LinkedIn, websites, ad films and Spotify Ads — tailored to your growth goals.',
+		'Digital Marketing Services in Chennai | Loopin Marketing',
+		'Social media, Meta Ads, Google Ads, SEO, ChatGPT Ads, content, LinkedIn, websites, ad films and Spotify Ads, tailored to your growth goals.',
 		'digital marketing services in chennai',
 	),
 	'blogs'          => array(
-		'Digital Marketing Blog | LoopIn Marketing',
-		'Practical notes on paid ads, SEO, social media and websites from the LoopIn Marketing team in Chennai.',
+		'Digital Marketing Blog | Loopin Marketing',
+		'Practical notes on paid ads, SEO, social media and websites from the Loopin Marketing team in Chennai.',
 		'digital marketing blog',
 	),
 	'contact'        => array(
-		'Contact LoopIn Marketing | Digital Marketing Agency, Chennai',
-		'Tell us about your business and goals. Call +91 93617 35234 or send an enquiry — we reply within one business day.',
+		'Contact Loopin Marketing | Digital Marketing Agency, Chennai',
+		'Tell us about your business and goals. Call +91 93617 35234 or send an enquiry. We reply within one business day.',
 		'contact digital marketing agency chennai',
 	),
 	'privacy-policy' => array(
-		'Privacy Policy | LoopIn Marketing',
-		'How LoopIn Marketing collects, uses and protects your personal information under India’s Digital Personal Data Protection Act, 2023.',
+		'Privacy Policy | Loopin Marketing',
+		'How Loopin Marketing collects, uses and protects your personal information under India’s Digital Personal Data Protection Act, 2023.',
 		'',
 	),
 	'terms-of-use'   => array(
-		'Terms of Use | LoopIn Marketing',
-		'The terms that apply when you use the LoopIn Marketing website.',
+		'Terms of Use | Loopin Marketing',
+		'The terms that apply when you use the Loopin Marketing website.',
 		'',
 	),
 );
 
 foreach ( loopin_services() as $loopin_slug => $loopin_service ) {
 	$loopin_seo[ 'services/' . $loopin_slug ] = array(
-		$loopin_service['name'] . ' Services in Chennai | LoopIn Marketing',
+		$loopin_service['name'] . ' Services in Chennai | Loopin Marketing',
 		$loopin_service['summary'],
 		strtolower( $loopin_service['name'] ) . ' services in chennai',
 	);

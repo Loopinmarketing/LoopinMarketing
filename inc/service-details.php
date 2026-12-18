@@ -4,7 +4,7 @@
  * Only used once, when the pages are first created. After that every word is
  * edited in WordPress: Pages -> Services -> (service).
  *
- * @package LoopIn
+ * @package Loopin
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -123,25 +123,25 @@ function loopin_service_details() {
 				array( 'Future-ready presence', 'Prepare your brand for search that happens in conversation.' ),
 			),
 		),
-		'content-creation'          => array(
-			'intro'     => 'We produce photography, video and written content that explains what you do clearly and makes people want to learn more, ready for your website, social media and ads.',
+		'video-production'          => array(
+			'intro'     => 'We plan, shoot and edit videos that show what your business does and why it matters, ready for Instagram, YouTube, LinkedIn, your website and ads.',
 			'offerings' => array(
-				'Product and brand photography',
-				'Short-form video for Reels, Shorts and ads',
-				'Website, blog and email copywriting',
-				'Scripts and storyboards',
-				'Graphic design for social media and campaigns',
-				'Content repurposing across channels',
+				'Brand and company films',
+				'Reels, Shorts and other short-form social videos',
+				'Product, demo and explainer videos',
+				'Testimonial and interview videos',
+				'Event and behind-the-scenes coverage',
+				'Editing, colour, sound, motion graphics and subtitles',
 			),
 			'approach'  => array(
-				array( 'Brief', 'We agree on the message, the audience and where the content will be used.' ),
-				array( 'Produce', 'Our team shoots, writes and designs, sharing drafts for your feedback.' ),
-				array( 'Deliver', 'You receive finished files in every size and format each channel needs.' ),
+				array( 'Plan', 'We agree on the message, the audience, where the video will run and a simple shot list.' ),
+				array( 'Shoot', 'Our crew films on location or in studio, with the right lighting and sound for your budget.' ),
+				array( 'Edit & Deliver', 'We edit, add music, graphics and subtitles, then deliver every size each platform needs.' ),
 			),
 			'benefits'  => array(
-				array( 'A consistent brand', 'Every piece looks and sounds like your business.' ),
-				array( 'Content that converts', 'Made to inform, engage and lead to action.' ),
-				array( 'Ready for every channel', 'One shoot or brief can power many placements.' ),
+				array( 'Stop the scroll', 'Video holds attention longer than any other format on social media.' ),
+				array( 'Explain more, faster', 'Show your product or service in seconds instead of paragraphs.' ),
+				array( 'One shoot, many uses', 'Cut a single shoot into reels, ads and website videos.' ),
 			),
 		),
 		'linkedin-marketing'        => array(

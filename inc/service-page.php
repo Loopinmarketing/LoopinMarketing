@@ -3,7 +3,7 @@
  * Builds the starting block content of one service page.
  * The result is saved into the page once, so the client edits ordinary blocks.
  *
- * @package LoopIn
+ * @package Loopin
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

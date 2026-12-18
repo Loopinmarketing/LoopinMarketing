@@ -7,7 +7,7 @@
  *   Create: wp eval-file wp-content/themes/loopin/tools/sample-posts.php create
  *   Delete: wp eval-file wp-content/themes/loopin/tools/sample-posts.php delete
  *
- * @package LoopIn
+ * @package Loopin
  */
 
 if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {

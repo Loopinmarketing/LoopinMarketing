@@ -5,7 +5,7 @@
  * Inserter: no
  * Description: One blog post: back link, category, title, author, date, image, article, related posts and call to action.
  *
- * @package LoopIn
+ * @package Loopin
  */
 
 ?>
@@ -21,7 +21,7 @@
 
 <!-- wp:group {"className":"loopin-article__meta","layout":{"type":"flex","flexWrap":"wrap"}} -->
 <div class="wp-block-group loopin-article__meta"><!-- wp:paragraph -->
-<p>By LoopIn Marketing Team</p>
+<p>By Loopin Marketing Team</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:post-date {"className":"loopin-with-readtime"} /--></div>

@@ -6,7 +6,7 @@
  * Block Types: core/template-part/footer
  * Inserter: no
  *
- * @package LoopIn
+ * @package Loopin
  */
 
 $loopin_services = loopin_services();
@@ -19,7 +19,7 @@ $loopin_services = loopin_services();
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"loopin-footer__text"} -->
-<p class="loopin-footer__text">LoopIn Marketing helps businesses grow with social media, paid ads, SEO, ChatGPT ads and content.</p>
+<p class="loopin-footer__text">Loopin Marketing helps businesses grow with social media, paid ads, SEO, ChatGPT ads and more.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -79,16 +79,18 @@ $loopin_services = loopin_services();
 <!-- /wp:list -->
 
 <!-- wp:social-links {"className":"is-style-logos-only loopin-social"} -->
-<ul class="wp-block-social-links is-style-logos-only loopin-social"><!-- wp:social-link {"url":"<?php echo esc_url( loopin_contact( 'instagram' ) ); ?>","service":"instagram","label":"LoopIn Marketing on Instagram"} /-->
+<ul class="wp-block-social-links is-style-logos-only loopin-social"><!-- wp:social-link {"url":"<?php echo esc_url( loopin_contact( 'instagram' ) ); ?>","service":"instagram","label":"Loopin Marketing on Instagram"} /-->
 
-<!-- wp:social-link {"url":"<?php echo esc_url( loopin_contact( 'linkedin' ) ); ?>","service":"linkedin","label":"LoopIn Marketing on LinkedIn"} /--></ul>
+<!-- wp:social-link {"url":"<?php echo esc_url( loopin_contact( 'linkedin' ) ); ?>","service":"linkedin","label":"Loopin Marketing on LinkedIn"} /-->
+
+<!-- wp:social-link {"url":"<?php echo esc_url( loopin_contact( 'whatsapp' ) ); ?>","service":"whatsapp","label":"Chat with Loopin Marketing on WhatsApp"} /--></ul>
 <!-- /wp:social-links --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
 
 <!-- wp:group {"align":"wide","className":"loopin-footer__bottom","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group alignwide loopin-footer__bottom"><!-- wp:paragraph -->
-<p>© <?php echo esc_html( gmdate( 'Y' ) ); ?> LoopIn Marketing. All rights reserved.</p>
+<p>© <?php echo esc_html( gmdate( 'Y' ) ); ?> Loopin Marketing. All rights reserved.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"loopin-footer__legal"} -->

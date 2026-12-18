@@ -6,7 +6,7 @@
  * Keywords: services, capabilities, list
  * Description: Heading and intro on the left, six service rows with "Learn More" links on the right.
  *
- * @package LoopIn
+ * @package Loopin
  */
 
 $loopin_featured = array( 'social-media-marketing', 'meta-ads', 'google-ads', 'seo', 'chatgpt-ads', 'website-development' );

@@ -2,7 +2,7 @@
 /**
  * Speed and security tweaks.
  *
- * @package LoopIn
+ * @package Loopin
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -45,3 +45,22 @@ add_filter( 'xmlrpc_enabled', '__return_false' );
  * Do not show the WordPress version in the page source.
  */
 remove_action( 'wp_head', 'wp_generator' );
+
+/**
+ * Old service addresses keep working: they forward (301) to the new page.
+ */
+function loopin_old_url_redirects() {
+	if ( ! is_404() ) {
+		return;
+	}
+	$path = isset( $_SERVER['REQUEST_URI'] ) ? wp_parse_url( esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ), PHP_URL_PATH ) : '';
+	$map  = array(
+		'/services/content-creation' => '/services/video-production/',
+	);
+	$path = untrailingslashit( (string) $path );
+	if ( isset( $map[ $path ] ) ) {
+		wp_safe_redirect( home_url( $map[ $path ] ), 301 );
+		exit;
+	}
+}
+add_action( 'template_redirect', 'loopin_old_url_redirects' );

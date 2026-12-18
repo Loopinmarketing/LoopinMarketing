@@ -6,7 +6,7 @@
  * Inserter: no
  * Description: All Home page sections in order. Used as the starting content of the Home page.
  *
- * @package LoopIn
+ * @package Loopin
  */
 
 ?>

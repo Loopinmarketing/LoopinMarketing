@@ -6,7 +6,7 @@
  * Keywords: cta, contact, talk, banner
  * Description: Charcoal band: "Need a tailored service mix?" with a "Let's Talk" button.
  *
- * @package LoopIn
+ * @package Loopin
  */
 
 ?>

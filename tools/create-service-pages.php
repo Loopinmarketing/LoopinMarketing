@@ -8,7 +8,7 @@
  * Pages that already exist are skipped, so the client's edits are never
  * overwritten. Add the word "force" at the end to rebuild them from the draft text.
  *
- * @package LoopIn
+ * @package Loopin
  */
 
 if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {

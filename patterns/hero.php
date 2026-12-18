@@ -6,7 +6,7 @@
  * Keywords: hero, banner, intro
  * Description: Big opening section: gold label, heading with gold accent words, intro text and a button.
  *
- * @package LoopIn
+ * @package Loopin
  */
 
 ?>
@@ -21,7 +21,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"loopin-hero__intro"} -->
-<p class="loopin-hero__intro">LoopIn Marketing partners with ambitious businesses to build clear brand positioning, high-converting digital campaigns, and scalable online presence.</p>
+<p class="loopin-hero__intro">Loopin Marketing partners with ambitious businesses to build clear brand positioning, high-converting digital campaigns, and scalable online presence.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons {"className":"loopin-hero__actions"} -->

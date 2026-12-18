@@ -2,7 +2,7 @@
 /**
  * Blog helpers: read time, image placeholder and the category filter buttons.
  *
- * @package LoopIn
+ * @package Loopin
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -36,7 +36,7 @@ function loopin_block_has_class( $block, $class_name ) {
  * Small additions to blog blocks:
  * - Post date with class "loopin-with-readtime" gets " · 3 min read" after it.
  * - Featured image with class "loopin-card__image" or "loopin-featured__image"
- *   shows the gold LoopIn mark on a dark box when the post has no image.
+ *   shows the gold Loopin mark on a dark box when the post has no image.
  * - Categories list with class "loopin-filter" gets an "All" button first.
  *
  * @param string   $content Rendered block HTML.
@@ -118,7 +118,7 @@ function loopin_post_card_blocks( $heading_level = 3 ) {
 <!-- wp:post-excerpt {"excerptLength":24,"className":"loopin-card__excerpt"} /-->
 
 <!-- wp:paragraph {"className":"loopin-card__author"} -->
-<p class="loopin-card__author">By LoopIn Marketing Team</p>
+<p class="loopin-card__author">By Loopin Marketing Team</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:read-more {"content":"Read More →","className":"loopin-read-more"} /-->';

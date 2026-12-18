@@ -4,7 +4,7 @@
  * Shows the enquiry form, checks what was typed, saves it under Enquiries and
  * emails it to the address in Settings -> General -> "Enquiry emails go to".
  *
- * @package LoopIn
+ * @package Loopin
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -19,9 +19,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 function loopin_budget_options() {
 	return array(
 		'Under ₹25,000 / month',
-		'₹25,000 – ₹50,000 / month',
-		'₹50,000 – ₹1,00,000 / month',
-		'₹1,00,000 – ₹3,00,000 / month',
+		'₹25,000 to ₹50,000 / month',
+		'₹50,000 to ₹1,00,000 / month',
+		'₹1,00,000 to ₹3,00,000 / month',
 		'Above ₹3,00,000 / month',
 	);
 }
@@ -103,7 +103,7 @@ function loopin_contact_form_shortcode() {
 	$status = isset( $_GET['enquiry'] ) ? sanitize_key( $_GET['enquiry'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 	$notice = '';
 	if ( 'sent' === $status ) {
-		$notice = '<p class="loopin-form__notice is-success" role="status">' . esc_html__( 'Thank you. Your message has been sent — we reply within one business day.', 'loopin' ) . '</p>';
+		$notice = '<p class="loopin-form__notice is-success" role="status">' . esc_html__( 'Thank you. Your message has been sent. We reply within one business day.', 'loopin' ) . '</p>';
 	} elseif ( 'error' === $status ) {
 		$notice = '<p class="loopin-form__notice is-error" role="alert">' . esc_html__( 'Sorry, something was missing or went wrong. Please check the form and try again.', 'loopin' ) . '</p>';
 	}
@@ -298,7 +298,7 @@ function loopin_handle_enquiry() {
 		array(
 			'post_type'   => 'loopin_enquiry',
 			'post_status' => 'private',
-			'post_title'  => sprintf( '%s — %s', $data['name'], $data['service'] ),
+			'post_title'  => sprintf( '%s | %s', $data['name'], $data['service'] ),
 			'meta_input'  => array(
 				'_loopin_name'    => $data['name'],
 				'_loopin_email'   => $data['email'],
@@ -319,14 +319,14 @@ function loopin_handle_enquiry() {
 
 	// 2. Email it. Replying to the email answers the visitor directly.
 	$lines = array(
-		'New enquiry from the LoopIn Marketing website',
+		'New enquiry from the Loopin Marketing website',
 		'',
 		'Name:     ' . $data['name'],
 		'Email:    ' . $data['email'],
 		'Phone:    ' . $phone,
-		'Company:  ' . ( $data['company'] ? $data['company'] : '—' ),
+		'Company:  ' . ( $data['company'] ? $data['company'] : 'Not given' ),
 		'Service:  ' . $data['service'],
-		'Budget:   ' . ( $data['budget'] ? $data['budget'] : '—' ),
+		'Budget:   ' . ( $data['budget'] ? $data['budget'] : 'Not given' ),
 		'',
 		'Message:',
 		$data['message'],
@@ -335,13 +335,13 @@ function loopin_handle_enquiry() {
 	);
 	wp_mail(
 		loopin_enquiry_recipient(),
-		sprintf( 'New enquiry: %s — %s', $data['name'], $data['service'] ),
+		sprintf( 'New enquiry: %s | %s', $data['name'], $data['service'] ),
 		implode( "\n", $lines ),
 		array( 'Reply-To: ' . $data['email'] )
 	);
 
 	if ( $wants_json ) {
-		wp_send_json_success( array( 'message' => __( 'Thank you. Your message has been sent — we reply within one business day.', 'loopin' ) ) );
+		wp_send_json_success( array( 'message' => __( 'Thank you. Your message has been sent. We reply within one business day.', 'loopin' ) ) );
 	}
 	wp_safe_redirect( add_query_arg( 'enquiry', 'sent', $back ) . '#contact-form' );
 	exit;

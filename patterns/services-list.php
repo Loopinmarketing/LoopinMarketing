@@ -6,7 +6,7 @@
  * Keywords: services, list, numbered
  * Description: All 10 services as numbered rows with a one-line summary and a "Learn More" link.
  *
- * @package LoopIn
+ * @package Loopin
  */
 
 $loopin_number = 0;

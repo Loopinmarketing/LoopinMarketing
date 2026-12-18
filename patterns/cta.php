@@ -6,7 +6,7 @@
  * Keywords: cta, contact, talk, banner
  * Description: Charcoal band with a heading, one line of text and a "Let's Talk" button.
  *
- * @package LoopIn
+ * @package Loopin
  */
 
 ?>

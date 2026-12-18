@@ -5,7 +5,7 @@
  * Inserter: no
  * Description: Blogs page body: intro, featured newest post, category buttons and the post grid.
  *
- * @package LoopIn
+ * @package Loopin
  */
 
 ?>
@@ -35,7 +35,7 @@
 
 <!-- wp:column {"verticalAlignment":"center","width":"48%"} -->
 <div class="wp-block-column is-vertically-aligned-center" style="flex-basis:48%"><!-- wp:group {"className":"loopin-card__meta","layout":{"type":"flex","flexWrap":"wrap"}} -->
-<div class="wp-block-group loopin-card__meta"><!-- wp:post-terms {"term":"category","prefix":"Featured — ","className":"loopin-card__category"} /-->
+<div class="wp-block-group loopin-card__meta"><!-- wp:post-terms {"term":"category","prefix":"Featured · ","className":"loopin-card__category"} /-->
 
 <!-- wp:post-date {"className":"loopin-with-readtime"} /--></div>
 <!-- /wp:group -->
@@ -45,7 +45,7 @@
 <!-- wp:post-excerpt {"excerptLength":36,"className":"loopin-card__excerpt"} /-->
 
 <!-- wp:paragraph {"className":"loopin-card__author"} -->
-<p class="loopin-card__author">By LoopIn Marketing Team</p>
+<p class="loopin-card__author">By Loopin Marketing Team</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:read-more {"content":"Read More →","className":"loopin-read-more"} /--></div>

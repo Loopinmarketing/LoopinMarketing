@@ -6,7 +6,7 @@
  * Keywords: why, benefits, features, reasons
  * Description: Gold label, heading and three reasons with gold icons.
  *
- * @package LoopIn
+ * @package Loopin
  */
 
 $loopin_reasons = array(

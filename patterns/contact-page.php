@@ -6,7 +6,7 @@
  * Inserter: no
  * Description: Contact page: heading, intro and contact details on the left, the enquiry form on the right.
  *
- * @package LoopIn
+ * @package Loopin
  */
 
 ?>
@@ -43,6 +43,14 @@
 
 <!-- wp:paragraph {"className":"loopin-contact__value"} -->
 <p class="loopin-contact__value"><a href="tel:<?php echo esc_attr( loopin_contact( 'phone_link' ) ); ?>"><?php echo esc_html( loopin_contact( 'phone' ) ); ?></a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"loopin-contact__label"} -->
+<p class="loopin-contact__label">WhatsApp</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"loopin-contact__value"} -->
+<p class="loopin-contact__value"><a href="<?php echo esc_url( loopin_contact( 'whatsapp' ) ); ?>" target="_blank" rel="noreferrer noopener"><?php echo esc_html( loopin_contact( 'whatsapp_label' ) ); ?></a></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"loopin-contact__label"} -->

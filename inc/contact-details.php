@@ -1,9 +1,9 @@
 <?php
 /**
- * LoopIn Marketing contact details, in one place.
+ * Loopin Marketing contact details, in one place.
  * The footer, the Contact page and the enquiry emails all read from here.
  *
- * @package LoopIn
+ * @package Loopin
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -20,13 +20,15 @@ function loopin_contact_details() {
 		'email'            => 'loopinmarketing23@gmail.com',
 		'phone'            => '+91 93617 35234',
 		'phone_link'       => '+919361735234',
-		'address'          => '5/6, Bharathi Salai, Andavar Nagar, Ramapuram, Chennai – 600089',
+		'address'          => '5/6, Bharathi Salai, Andavar Nagar, Ramapuram, Chennai 600089',
 		'maps'             => 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( '5/6, Bharathi Salai, Andavar Nagar, Ramapuram, Chennai 600089' ),
 		'website'          => 'loopinmarketing.com',
 		'instagram'        => 'https://www.instagram.com/loopin.marketing/',
 		'instagram_handle' => '@loopin.marketing',
 		'linkedin'         => 'https://www.linkedin.com/company/loopin-marketing/',
 		'linkedin_name'    => 'Loopin Marketing',
+		'whatsapp'         => 'https://wa.me/919361735234',
+		'whatsapp_label'   => 'Chat on WhatsApp',
 	);
 }
 
