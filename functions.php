@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LOOPIN_VERSION', '0.21.1' );
+define( 'LOOPIN_VERSION', '0.20.0' );
 
 require_once get_theme_file_path( 'inc/services.php' );
 require_once get_theme_file_path( 'inc/blog.php' );
@@ -20,7 +20,6 @@ require_once get_theme_file_path( 'inc/performance.php' );
 require_once get_theme_file_path( 'inc/offer-popup.php' );
 require_once get_theme_file_path( 'inc/whatsapp-button.php' );
 require_once get_theme_file_path( 'inc/home-faq.php' );
-require_once get_theme_file_path( 'inc/logo.php' );
 
 /**
  * "Loopin sections" group in the editor's + (Patterns) menu, so the client can
@@ -82,18 +81,6 @@ function loopin_enqueue_assets() {
 			'in_footer' => true,
 		)
 	);
-	if ( is_front_page() ) {
-		wp_enqueue_script(
-			'loopin-rotator',
-			get_theme_file_uri( 'assets/js/rotator.js' ),
-			array(),
-			LOOPIN_VERSION,
-			array(
-				'strategy'  => 'defer',
-				'in_footer' => true,
-			)
-		);
-	}
 	wp_enqueue_script(
 		'loopin-navigation',
 		get_theme_file_uri( 'assets/js/navigation.js' ),
