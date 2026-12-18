@@ -648,10 +648,8 @@ textarea {
 	transition: opacity 750ms ease-out, transform 300ms cubic-bezier(0.2, 0, 0, 1), border-color 300ms ease-out;
 }
 
-/* Small lift and gold edge when hovered or tapped, like the rest of the site */
-.loopin-why .loopin-why__card:hover,
-.loopin-why .loopin-why__card:focus,
-.loopin-why .loopin-why__card:active {
+/* Small lift and gold edge on hover only (nothing happens on click), like the rest of the site */
+.loopin-why .loopin-why__card:hover {
 	transform: translateY(-4px);
 	border-color: var(--wp--preset--color--gold);
 }
@@ -662,7 +660,6 @@ textarea {
 }
 
 .loopin-why__card:hover .loopin-why__title,
-.loopin-why__card:focus .loopin-why__title,
 .loopin-trust__item:hover .loopin-trust__title {
 	color: var(--wp--preset--color--gold);
 }
@@ -686,8 +683,6 @@ textarea {
 
 @media (prefers-reduced-motion: reduce) {
 	.loopin-why .loopin-why__card:hover,
-	.loopin-why .loopin-why__card:focus,
-	.loopin-why .loopin-why__card:active,
 	.loopin-trust__item:hover {
 		transform: none;
 	}

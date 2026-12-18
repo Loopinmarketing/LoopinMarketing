@@ -4,7 +4,7 @@
  * Slug: loopin/why-choose-us
  * Categories: loopin
  * Keywords: why, benefits, features, reasons
- * Description: Gold label, heading, intro and three numbered reason cards with a small lift on hover or tap.
+ * Description: Gold label, heading, intro and three numbered reason cards with a small lift on hover.
  *
  * @package Loopin
  */
@@ -41,7 +41,7 @@ $loopin_reasons = array(
 
 <!-- wp:group {"align":"wide","className":"loopin-why__grid","layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide loopin-why__grid"><?php foreach ( $loopin_reasons as $loopin_i => $loopin_reason ) : ?><!-- wp:group {"className":"loopin-why__item loopin-why__card","layout":{"type":"default"}} -->
-<div class="wp-block-group loopin-why__item loopin-why__card" tabindex="0"><!-- wp:paragraph {"className":"loopin-steps__number"} -->
+<div class="wp-block-group loopin-why__item loopin-why__card"><!-- wp:paragraph {"className":"loopin-steps__number"} -->
 <p class="loopin-steps__number"><?php echo esc_html( sprintf( '%02d', $loopin_i + 1 ) ); ?></p>
 <!-- /wp:paragraph -->
 
