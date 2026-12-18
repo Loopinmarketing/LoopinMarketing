@@ -2202,11 +2202,11 @@ html.loopin-promo-open {
 
 /* Keep the page bottom and the WhatsApp button clear of the banner */
 html.loopin-promo-banner body {
-	padding-bottom: 88px;
+	padding-bottom: 120px;
 }
 
 html.loopin-promo-banner .loopin-wa {
-	bottom: 96px;
+	bottom: 124px;
 }
 
 /* ==========================================================================
