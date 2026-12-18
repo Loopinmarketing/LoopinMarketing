@@ -14,7 +14,7 @@
 
 <!-- wp:pattern {"slug":"loopin/services-overview"} /-->
 
-<!-- wp:pattern {"slug":"loopin/why-choose-us"} /-->
+<!-- wp:pattern {"slug":"loopin/how-we-work"} /-->
 
 <!-- wp:pattern {"slug":"loopin/latest-blogs"} /-->
 

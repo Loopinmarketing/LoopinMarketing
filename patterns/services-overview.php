@@ -71,13 +71,21 @@ $loopin_all = loopin_services();
 
 <?php endforeach; ?>
 
-<!-- wp:paragraph {"className":"loopin-more loopin-overview__all"} -->
-<p class="loopin-more loopin-overview__all"><a href="<?php echo esc_url( home_url( '/services/' ) ); ?>">View All 10 Services →</a></p>
-<!-- /wp:paragraph -->
+<!-- wp:group {"className":"loopin-service-row loopin-service-row--stacked loopin-overview__all","layout":{"type":"default"}} -->
+<div class="wp-block-group loopin-service-row loopin-service-row--stacked loopin-overview__all"><!-- wp:group {"className":"loopin-service-row__text","layout":{"type":"default"}} -->
+<div class="wp-block-group loopin-service-row__text"><!-- wp:heading {"level":3,"className":"loopin-service-row__title"} -->
+<h3 class="wp-block-heading loopin-service-row__title">More Services</h3>
+<!-- /wp:heading -->
 
-<!-- wp:paragraph {"className":"loopin-overview__also"} -->
-<p class="loopin-overview__also">Includes SEO, Google Ads, LinkedIn Marketing, AD Commercials and Spotify Ads.</p>
+<!-- wp:paragraph {"className":"loopin-service-row__summary"} -->
+<p class="loopin-service-row__summary">Includes SEO, Google Ads, LinkedIn Marketing, AD Commercials and Spotify Ads.</p>
 <!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph {"className":"loopin-more"} -->
+<p class="loopin-more"><a href="<?php echo esc_url( home_url( '/services/' ) ); ?>">View All 10 Services →</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
 <!-- /wp:group -->

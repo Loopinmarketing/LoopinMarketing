@@ -556,14 +556,34 @@ textarea {
 	vertical-align: 3px;
 }
 
-.loopin-overview__all {
-	margin-top: 28px !important;
+/* ---------- How we work (Home) ---------- */
+
+.loopin-process__intro {
+	max-width: 620px;
+	margin-top: 16px;
+	margin-bottom: 0;
 }
 
-.loopin-overview__also {
-	margin-top: 8px;
-	margin-bottom: 0;
-	font-size: var(--wp--preset--font-size--small);
+.loopin-process__grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: var(--wp--preset--spacing--50);
+}
+
+.loopin-process__grid > * {
+	margin-block-start: 0 !important;
+}
+
+@media (max-width: 1023px) {
+	.loopin-process__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 599px) {
+	.loopin-process__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
 }
 
 /* ---------- Why choose us ---------- */
