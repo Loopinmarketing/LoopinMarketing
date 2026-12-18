@@ -3064,3 +3064,46 @@ svg.loopin-logo__mark {
 		font-size: 8.5px;
 	}
 }
+
+/* Logo stacked top to bottom like the artwork: infinity, LOOPIN, MARKETING
+   (client request: LOOPIN a little smaller, MARKETING a little bigger) */
+.loopin-logo a {
+	flex-direction: column;
+	align-items: center;
+	gap: 5px;
+}
+
+svg.loopin-logo__mark {
+	width: 46px;
+}
+
+.loopin-logo .loopin-logo__name {
+	font-size: 20px;
+	letter-spacing: 0.08em;
+}
+
+.loopin-logo .loopin-logo__sub {
+	margin-top: 4px;
+	font-size: 10.5px;
+	letter-spacing: 0.36em;
+	margin-right: -0.36em;
+}
+
+@media (max-width: 1023px) {
+	.loopin-logo a {
+		gap: 4px;
+	}
+
+	svg.loopin-logo__mark {
+		width: 40px;
+	}
+
+	.loopin-logo .loopin-logo__name {
+		font-size: 18px;
+	}
+
+	.loopin-logo .loopin-logo__sub {
+		margin-top: 3px;
+		font-size: 9.5px;
+	}
+}
