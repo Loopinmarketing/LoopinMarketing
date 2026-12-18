@@ -19,7 +19,7 @@ $loopin_services = loopin_services();
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"loopin-footer__text"} -->
-<p class="loopin-footer__text">Loopin Marketing helps businesses grow with social media, paid ads, SEO, ChatGPT ads and more.</p>
+<p class="loopin-footer__text">Loopin Marketing helps businesses grow with Social Media, paid ads, SEO, performance marketing and more.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
