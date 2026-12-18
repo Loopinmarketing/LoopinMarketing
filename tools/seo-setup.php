@@ -39,8 +39,8 @@ $loopin_trim = static function ( $text ) {
 // Path (or "home" for the front page) => title, description, focus keyword.
 $loopin_seo = array(
 	'home'           => array(
-		'Loopin Marketing | Digital Marketing Agency in Chennai',
-		'Chennai digital marketing agency for social media, Meta Ads, Google Ads, SEO, ChatGPT Ads and websites. Clear strategy, honest reporting, real growth.',
+		'Digital Marketing Agency in Chennai | Loopin Marketing',
+		'Marketing measured in revenue, not likes. Loopin Marketing helps Chennai businesses build stronger brands, reach the right audience and grow online.',
 		'digital marketing agency in chennai',
 	),
 	'services'       => array(
