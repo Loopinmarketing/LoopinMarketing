@@ -1935,3 +1935,364 @@ html.loopin-promo-open {
 		transform: none;
 	}
 }
+
+/* ==========================================================================
+   Motion, medium level (client request 18 Dec 2026)
+   Everything here is switched off for "reduce motion" at the end.
+   ========================================================================== */
+
+html {
+	scroll-behavior: smooth;
+}
+
+/* ---------- Page load: hero and page headings animate in ---------- */
+
+@keyframes loopin-rise {
+	from {
+		opacity: 0;
+		transform: translateY(28px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.loopin-hero__inner > *,
+.loopin-page-intro__inner > *,
+.loopin-article__head > *,
+.loopin-contact__info > * {
+	animation: loopin-rise 800ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.loopin-hero__inner > *:nth-child(2),
+.loopin-page-intro__inner > *:nth-child(2),
+.loopin-article__head > *:nth-child(2),
+.loopin-contact__info > *:nth-child(2) { animation-delay: 120ms; }
+
+.loopin-hero__inner > *:nth-child(3),
+.loopin-page-intro__inner > *:nth-child(3),
+.loopin-article__head > *:nth-child(3),
+.loopin-contact__info > *:nth-child(3) { animation-delay: 240ms; }
+
+.loopin-hero__inner > *:nth-child(4),
+.loopin-page-intro__inner > *:nth-child(4),
+.loopin-article__head > *:nth-child(4),
+.loopin-contact__info > *:nth-child(4) { animation-delay: 360ms; }
+
+.loopin-hero__inner > *:nth-child(n+5),
+.loopin-page-intro__inner > *:nth-child(n+5),
+.loopin-article__head > *:nth-child(n+5),
+.loopin-contact__info > *:nth-child(n+5) { animation-delay: 440ms; }
+
+/* Gold accent words: one shine sweep after they appear */
+@keyframes loopin-shine {
+	from { background-position: 200% 0; }
+	to { background-position: -100% 0; }
+}
+
+.loopin-hero__title em,
+.loopin-page-intro h1 em {
+	background: linear-gradient(100deg, var(--wp--preset--color--gold) 40%, #fff3c4 50%, var(--wp--preset--color--gold) 60%);
+	background-size: 250% 100%;
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	animation: loopin-shine 1600ms ease-out 900ms both;
+	padding-right: 0.06em; /* italic letters are not cut off */
+}
+
+/* ---------- Scroll reveal: a little stronger ---------- */
+
+[data-reveal] {
+	transform: translateY(32px);
+	transition: opacity 750ms ease-out, transform 750ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.loopin-benefits__item[data-reveal],
+.loopin-why__item[data-reveal],
+.loopin-post-grid > .wp-block-post[data-reveal] {
+	transform: translateY(32px) scale(0.97);
+}
+
+/* ---------- Sticky header that tightens on scroll ---------- */
+
+.wp-site-blocks > header.wp-block-template-part {
+	position: sticky;
+	top: 0;
+	z-index: 60;
+}
+
+body.admin-bar .wp-site-blocks > header.wp-block-template-part {
+	top: 32px;
+}
+
+@media (max-width: 782px) {
+	body.admin-bar .wp-site-blocks > header.wp-block-template-part {
+		top: 46px;
+	}
+}
+
+.loopin-header {
+	transition: background-color 300ms ease-out, box-shadow 300ms ease-out;
+}
+
+.loopin-header__inner {
+	transition: min-height 300ms ease-out;
+}
+
+html.loopin-scrolled .loopin-header {
+	background-color: rgba(10, 10, 10, 0.94);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+html.loopin-scrolled .loopin-header__inner {
+	min-height: 66px;
+}
+
+/* ---------- Reading progress bar (blog posts) ---------- */
+
+.loopin-progress {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 70;
+	width: 100%;
+	height: 3px;
+	background: var(--wp--preset--color--gold);
+	transform: scaleX(0);
+	transform-origin: left center;
+	pointer-events: none;
+}
+
+body.admin-bar .loopin-progress {
+	top: 32px;
+}
+
+/* ---------- Hover: menu, logo, buttons ---------- */
+
+.loopin-nav .wp-block-navigation-item__content {
+	position: relative;
+}
+
+.loopin-nav .wp-block-navigation-item:not(.loopin-nav__cta) > .wp-block-navigation-item__content::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	bottom: -6px;
+	width: 100%;
+	height: 2px;
+	background: var(--wp--preset--color--gold);
+	transform: scaleX(0);
+	transform-origin: left center;
+	transition: transform 300ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.loopin-nav .wp-block-navigation-item__content:hover::after,
+.loopin-nav .wp-block-navigation-item__content[aria-current="page"]::after {
+	transform: scaleX(1);
+}
+
+.loopin-logo__mark {
+	transition: transform 600ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.loopin-logo a:hover .loopin-logo__mark {
+	transform: rotate(-180deg) scale(1.06);
+}
+
+.wp-block-button__link,
+.loopin-form__submit {
+	position: relative;
+	overflow: hidden;
+	transition: transform 200ms ease-out, box-shadow 250ms ease-out, background-color 200ms ease-out, color 200ms ease-out, border-color 200ms ease-out;
+}
+
+.wp-block-button:not(.is-style-outline) .wp-block-button__link:hover,
+.loopin-form__submit:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 10px 24px rgba(245, 197, 24, 0.25);
+}
+
+.wp-block-button.is-style-outline > .wp-block-button__link:hover {
+	background-color: var(--wp--preset--color--gold);
+	border-color: var(--wp--preset--color--gold);
+	color: var(--wp--preset--color--black);
+	transform: translateY(-2px);
+}
+
+.wp-block-button__link:active,
+.loopin-form__submit:active {
+	transform: translateY(0) scale(0.96);
+	box-shadow: none;
+}
+
+/* Click ripple (added by motion.js) */
+.loopin-ripple {
+	position: absolute;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.45);
+	transform: scale(0);
+	animation: loopin-ripple 600ms ease-out forwards;
+	pointer-events: none;
+}
+
+@keyframes loopin-ripple {
+	to {
+		transform: scale(1);
+		opacity: 0;
+	}
+}
+
+/* ---------- Hover: rows and cards ---------- */
+
+.loopin-service-row,
+.loopin-services__row {
+	transition: background-color 300ms ease-out, padding 300ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.loopin-service-row:hover,
+.loopin-services__row:hover {
+	background-color: rgba(245, 197, 24, 0.04);
+	padding-left: 12px;
+	padding-right: 12px;
+}
+
+.loopin-why__item,
+.loopin-steps__item {
+	transition: transform 300ms cubic-bezier(0.2, 0, 0, 1), border-color 300ms ease-out;
+}
+
+.loopin-why__item:hover,
+.loopin-steps__item:hover {
+	transform: translateY(-4px);
+}
+
+.loopin-steps__item:hover {
+	border-top-color: var(--wp--preset--color--gold);
+}
+
+.loopin-why__icon img {
+	transition: transform 400ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.loopin-why__item:hover .loopin-why__icon img {
+	transform: scale(1.2) rotate(-6deg);
+}
+
+.loopin-benefits__item {
+	position: relative;
+	overflow: hidden;
+}
+
+.loopin-benefits__item::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 2px;
+	background: var(--wp--preset--color--gold);
+	transform: scaleX(0);
+	transform-origin: left center;
+	transition: transform 400ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.loopin-benefits__item:hover {
+	transform: translateY(-6px);
+	box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
+}
+
+.loopin-benefits__item:hover::before {
+	transform: scaleX(1);
+}
+
+.loopin-post-grid > .wp-block-post {
+	transition: transform 300ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.loopin-post-grid > .wp-block-post:hover {
+	transform: translateY(-4px);
+}
+
+.wp-block-post:hover .loopin-card__image img {
+	transform: scale(1.06);
+}
+
+.loopin-checklist li {
+	transition: padding-left 250ms ease-out, color 250ms ease-out;
+}
+
+.loopin-checklist li:hover {
+	padding-left: 34px;
+	color: var(--wp--preset--color--gold-soft);
+}
+
+/* ---------- Hover: footer ---------- */
+
+.loopin-footer__links a {
+	display: inline-block;
+	transition: transform 200ms ease-out, color 150ms ease-out;
+}
+
+.loopin-footer__links a:hover {
+	transform: translateX(4px);
+}
+
+.loopin-footer .loopin-social .wp-social-link {
+	transition: transform 250ms cubic-bezier(0.2, 0, 0, 1), color 150ms ease-out;
+}
+
+.loopin-footer .loopin-social .wp-social-link:hover {
+	transform: translateY(-3px) scale(1.15);
+}
+
+/* ---------- Phone menu: links slide in one by one ---------- */
+
+@keyframes loopin-slide-in {
+	from {
+		opacity: 0;
+		transform: translateX(-24px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.loopin-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item {
+	animation: loopin-slide-in 450ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.loopin-nav .is-menu-open .wp-block-navigation-item:nth-child(2) { animation-delay: 60ms; }
+.loopin-nav .is-menu-open .wp-block-navigation-item:nth-child(3) { animation-delay: 120ms; }
+.loopin-nav .is-menu-open .wp-block-navigation-item:nth-child(4) { animation-delay: 180ms; }
+.loopin-nav .is-menu-open .wp-block-navigation-item:nth-child(5) { animation-delay: 240ms; }
+
+/* ---------- Reduce motion: switch everything above off ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	.loopin-hero__inner > *,
+	.loopin-page-intro__inner > *,
+	.loopin-article__head > *,
+	.loopin-contact__info > *,
+	.loopin-nav .wp-block-navigation-item {
+		animation: none !important;
+	}
+
+	.loopin-hero__title em,
+	.loopin-page-intro h1 em {
+		animation: none;
+		background: none;
+		color: var(--wp--preset--color--gold);
+	}
+
+	.loopin-progress,
+	.loopin-ripple {
+		display: none;
+	}
+}
