@@ -29,6 +29,7 @@ function loopin_contact_details() {
 		'linkedin_name'    => 'Loopin Marketing',
 		'whatsapp'         => 'https://wa.me/919361735234',
 		'whatsapp_label'   => 'Chat on WhatsApp',
+		'whatsapp_message' => 'Hi Loopin Marketing, I found you on your website and would like to know more about your services.',
 	);
 }
 
