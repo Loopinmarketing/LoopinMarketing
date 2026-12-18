@@ -4,7 +4,7 @@
  * When the offer text is changed in WordPress, visitors see the new offer once.
  */
 ( function () {
-	var popup = document.getElementById( 'loopin-offer' );
+	var popup = document.getElementById( 'loopin-promo' );
 	if ( ! popup ) {
 		return;
 	}
@@ -23,7 +23,7 @@
 
 	function close() {
 		popup.classList.remove( 'is-open' );
-		document.documentElement.classList.remove( 'loopin-offer-open' );
+		document.documentElement.classList.remove( 'loopin-promo-open' );
 		document.removeEventListener( 'keydown', onKey );
 		window.setTimeout( function () {
 			popup.hidden = true;
@@ -56,13 +56,13 @@
 	function open() {
 		lastFocus = document.activeElement;
 		popup.hidden = false;
-		document.documentElement.classList.add( 'loopin-offer-open' );
+		document.documentElement.classList.add( 'loopin-promo-open' );
 		// Next frame, so the fade-in animation runs.
 		window.requestAnimationFrame( function () {
 			popup.classList.add( 'is-open' );
 		} );
 		document.addEventListener( 'keydown', onKey );
-		var closeButton = popup.querySelector( '.loopin-offer__close' );
+		var closeButton = popup.querySelector( '.loopin-promo__close' );
 		if ( closeButton ) {
 			closeButton.focus();
 		}

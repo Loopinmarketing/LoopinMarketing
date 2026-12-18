@@ -23,8 +23,8 @@ $loopin_content = '<!-- wp:paragraph {"className":"is-style-label"} -->
 <p class="is-style-label">Launch Offer</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading {"className":"loopin-offer__title"} -->
-<h2 class="wp-block-heading loopin-offer__title"><em>50% OFF</em><br>your first month</h2>
+<!-- wp:heading {"className":"loopin-promo__title"} -->
+<h2 class="wp-block-heading loopin-promo__title"><em>50% OFF</em><br>your first month</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
@@ -37,8 +37,8 @@ $loopin_content = '<!-- wp:paragraph {"className":"is-style-label"} -->
 <!-- /wp:button --></div>
 <!-- /wp:buttons -->
 
-<!-- wp:paragraph {"className":"loopin-offer__note"} -->
-<p class="loopin-offer__note">Terms apply. Ask us for details.</p>
+<!-- wp:paragraph {"className":"loopin-promo__note"} -->
+<p class="loopin-promo__note">Terms apply. Ask us for details.</p>
 <!-- /wp:paragraph -->';
 
 $loopin_id = wp_insert_post(

@@ -56,11 +56,11 @@ function loopin_render_offer_popup() {
 		)
 	);
 	?>
-<div class="loopin-offer" id="loopin-offer" role="dialog" aria-modal="true" aria-label="<?php esc_attr_e( 'Special offer', 'loopin' ); ?>" data-version="<?php echo esc_attr( (string) strtotime( $block->post_modified_gmt ) ); ?>" hidden>
-	<div class="loopin-offer__backdrop" data-offer-close></div>
-	<div class="loopin-offer__box">
-		<button type="button" class="loopin-offer__close" data-offer-close aria-label="<?php esc_attr_e( 'Close offer', 'loopin' ); ?>">&times;</button>
-		<div class="loopin-offer__content">
+<div class="loopin-promo" id="loopin-promo" role="dialog" aria-modal="true" aria-label="<?php esc_attr_e( 'Special offer', 'loopin' ); ?>" data-version="<?php echo esc_attr( (string) strtotime( $block->post_modified_gmt ) ); ?>" hidden>
+	<div class="loopin-promo__backdrop" data-offer-close></div>
+	<div class="loopin-promo__box">
+		<button type="button" class="loopin-promo__close" data-offer-close aria-label="<?php esc_attr_e( 'Close offer', 'loopin' ); ?>">&times;</button>
+		<div class="loopin-promo__content">
 			<?php echo do_blocks( $block->post_content ); // phpcs:ignore WordPress.Security.EscapeOutput -- block content written by the site admin. ?>
 		</div>
 	</div>

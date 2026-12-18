@@ -40,7 +40,7 @@
 	);
 
 	items.forEach( function ( el ) {
-		if ( el.closest( '.loopin-offer' ) || el.closest( '[data-reveal]' ) ) {
+		if ( el.closest( '.loopin-promo' ) || el.closest( '[data-reveal]' ) ) {
 			return;
 		}
 		// Already on screen: leave it visible.
