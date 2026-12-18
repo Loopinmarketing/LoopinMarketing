@@ -2383,9 +2383,10 @@ html {
 	transition: opacity 750ms ease-out, transform 750ms cubic-bezier(0.2, 0, 0, 1);
 }
 
-.loopin-benefits__item[data-reveal],
-.loopin-why__item[data-reveal],
-.loopin-post-grid > .wp-block-post[data-reveal] {
+/* Only before they appear, so revealed cards sit in place and hover still works */
+.loopin-benefits__item[data-reveal]:not(.is-revealed),
+.loopin-why__item[data-reveal]:not(.is-revealed),
+.loopin-post-grid > .wp-block-post[data-reveal]:not(.is-revealed) {
 	transform: translateY(32px) scale(0.97);
 }
 
