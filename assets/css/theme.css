@@ -657,6 +657,12 @@ textarea {
 	box-shadow: 0 16px 40px rgba(245, 197, 24, 0.14);
 }
 
+.loopin-why__card p.loopin-steps__number {
+	margin: 0 0 12px;
+	font-size: var(--wp--preset--font-size--headline);
+	line-height: 1.2;
+}
+
 .loopin-why__card .loopin-why__title {
 	margin-bottom: 10px;
 }
@@ -2146,6 +2152,7 @@ html.loopin-promo-open {
 }
 
 .loopin-promo.is-banner .loopin-promo__box {
+	box-sizing: border-box;
 	max-width: none;
 	padding: 12px 48px 12px 16px;
 	border-width: 3px 0 0;
