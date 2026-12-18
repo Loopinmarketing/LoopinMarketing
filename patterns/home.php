@@ -12,10 +12,16 @@
 ?>
 <!-- wp:pattern {"slug":"loopin/hero"} /-->
 
+<!-- wp:pattern {"slug":"loopin/trust-strip"} /-->
+
 <!-- wp:pattern {"slug":"loopin/services-overview"} /-->
 
 <!-- wp:pattern {"slug":"loopin/how-we-work"} /-->
 
+<!-- wp:pattern {"slug":"loopin/why-choose-us"} /-->
+
 <!-- wp:pattern {"slug":"loopin/latest-blogs"} /-->
 
-<!-- wp:pattern {"slug":"loopin/cta"} /-->
+<!-- wp:pattern {"slug":"loopin/faq"} /-->
+
+<!-- wp:pattern {"slug":"loopin/home-cta"} /-->

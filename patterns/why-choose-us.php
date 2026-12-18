@@ -4,26 +4,23 @@
  * Slug: loopin/why-choose-us
  * Categories: loopin
  * Keywords: why, benefits, features, reasons
- * Description: Gold label, heading and three reasons with gold icons.
+ * Description: Gold label, heading, intro and three numbered reasons as cards that pop up on hover or tap.
  *
  * @package Loopin
  */
 
 $loopin_reasons = array(
 	array(
-		'icon'  => 'chart',
-		'title' => 'Commercial Alignment',
-		'text'  => 'Every campaign is structured around pipeline, customer acquisition cost and sustainable revenue, not surface impressions.',
+		'title' => 'Business-First Approach',
+		'text'  => 'Marketing decisions aligned with your business goals. We understand your requirements before recommending the right marketing activities.',
 	),
 	array(
-		'icon'  => 'sliders',
-		'title' => 'Senior-Led Execution',
-		'text'  => 'You work directly with experienced strategists, media buyers and designers from kickoff through optimisation.',
+		'title' => 'Faster Execution',
+		'text'  => 'From planning to execution, we keep the process focused and move forward without unnecessary delays.',
 	),
 	array(
-		'icon'  => 'eye',
 		'title' => 'Transparent Reporting',
-		'text'  => 'Clear, jargon-free reporting that shows exactly where your budget goes and what it returns each week.',
+		'text'  => 'Clear updates on campaign spending, performance and progress. You’ll know where your marketing budget goes and how your campaigns are performing.',
 	),
 );
 ?>
@@ -34,15 +31,19 @@ $loopin_reasons = array(
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Built for Clarity, Speed, and <em>Accountability</em></h2>
-<!-- /wp:heading --></div>
+<h2 class="wp-block-heading">Built for Clarity, Speed and <em>Accountability</em></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"loopin-why__intro"} -->
+<p class="loopin-why__intro">Choosing the right digital marketing agency in Chennai means finding a team that understands your business goals, not just your social media numbers.</p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:columns {"align":"wide","className":"loopin-why__columns"} -->
-<div class="wp-block-columns alignwide loopin-why__columns"><?php foreach ( $loopin_reasons as $loopin_reason ) : ?><!-- wp:column {"className":"loopin-why__item"} -->
-<div class="wp-block-column loopin-why__item"><!-- wp:image {"width":"24px","height":"24px","sizeSlug":"full","linkDestination":"none","className":"loopin-why__icon"} -->
-<figure class="wp-block-image size-full is-resized loopin-why__icon"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/icons/' . $loopin_reason['icon'] . '.svg' ) ); ?>" alt="" style="width:24px;height:24px"/></figure>
-<!-- /wp:image -->
+<!-- wp:group {"align":"wide","className":"loopin-why__grid","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide loopin-why__grid"><?php foreach ( $loopin_reasons as $loopin_i => $loopin_reason ) : ?><!-- wp:group {"className":"loopin-why__item loopin-why__card","layout":{"type":"default"}} -->
+<div class="wp-block-group loopin-why__item loopin-why__card" tabindex="0"><!-- wp:paragraph {"className":"loopin-steps__number"} -->
+<p class="loopin-steps__number"><?php echo esc_html( sprintf( '%02d', $loopin_i + 1 ) ); ?></p>
+<!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":3,"className":"loopin-why__title"} -->
 <h3 class="wp-block-heading loopin-why__title"><?php echo esc_html( $loopin_reason['title'] ); ?></h3>
@@ -51,6 +52,6 @@ $loopin_reasons = array(
 <!-- wp:paragraph -->
 <p><?php echo esc_html( $loopin_reason['text'] ); ?></p>
 <!-- /wp:paragraph --></div>
-<!-- /wp:column --><?php endforeach; ?></div>
-<!-- /wp:columns --></div>
+<!-- /wp:group --><?php endforeach; ?></div>
+<!-- /wp:group --></div>
 <!-- /wp:group -->

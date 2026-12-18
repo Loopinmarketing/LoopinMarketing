@@ -6,8 +6,9 @@
  * (WordPress: Appearance -> Editor -> Patterns, or Patterns in the admin menu).
  * - Edit the block to change the offer text or button.
  * - Set it to Draft (or delete it) to switch the popup off.
- * Each visitor sees it once (remembered in their browser). It never shows on
- * the Contact page.
+ * Each visitor sees it once (remembered in their browser), after 6 seconds or
+ * on exit intent. On phones it is a slim bottom banner. It never shows on the
+ * Contact page.
  *
  * @package Loopin
  */
@@ -63,6 +64,7 @@ function loopin_render_offer_popup() {
 		<div class="loopin-promo__content">
 			<?php echo do_blocks( $block->post_content ); // phpcs:ignore WordPress.Security.EscapeOutput -- block content written by the site admin. ?>
 		</div>
+		<button type="button" class="loopin-promo__dismiss" data-offer-close><?php esc_html_e( 'No thanks, just browsing', 'loopin' ); ?></button>
 	</div>
 </div>
 	<?php
