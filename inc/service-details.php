@@ -383,11 +383,11 @@ function loopin_service_details() {
 				array(
 					'tag'     => 'One-Time Service',
 					'name'    => 'Google Ads Account Setup & Configuration',
-					'price'   => '₹999',
+					'price'   => '₹4,999',
 					'period'  => '/one-time',
 					'extra'   => true,
 					'button'  => 'Get Account Setup',
-					'enquiry' => 'Google Ads Account Setup (₹999 one-time)',
+					'enquiry' => 'Google Ads Account Setup (₹4,999 one-time)',
 					'text'    => 'Get your business ready to advertise on Google with a properly configured advertising account.',
 					'items'   => array(
 						'Google Ads Account Creation',
