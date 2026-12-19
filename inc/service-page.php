@@ -24,6 +24,15 @@ function loopin_service_page_content( $slug, $number ) {
 	$contact = esc_url( home_url( '/contact/' ) );
 	$all     = esc_url( home_url( '/services/' ) );
 
+	// Optional per-service text (falls back to the original layout).
+	$title          = isset( $detail['title'] ) ? $detail['title'] : $service['name'];
+	$approach_title = isset( $detail['approach_title'] ) ? $detail['approach_title'] : array( 'Three Steps, ', 'No Noise' );
+	$cta            = isset( $detail['cta'] ) ? $detail['cta'] : array(
+		'heading' => array( 'Ready to start with ', $service['name'], '?' ),
+		'lead'    => '',
+		'text'    => 'Tell us about your goals. We reply within one business day with a clear, practical plan.',
+	);
+
 	ob_start();
 	?>
 <!-- wp:group {"align":"full","className":"loopin-section loopin-page-intro loopin-service-intro","layout":{"type":"constrained"}} -->
@@ -37,7 +46,7 @@ function loopin_service_page_content( $slug, $number ) {
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1} -->
-<h1 class="wp-block-heading"><?php echo $e( $service['name'] ); ?></h1>
+<h1 class="wp-block-heading"><?php echo $e( $title ); ?></h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"loopin-page-intro__text"} -->
@@ -61,7 +70,11 @@ function loopin_service_page_content( $slug, $number ) {
 
 <!-- wp:heading -->
 <h2 class="wp-block-heading">What We <em>Offer</em></h2>
-<!-- /wp:heading --></div>
+<!-- /wp:heading --><?php if ( ! empty( $detail['offer_intro'] ) ) : ?>
+
+<!-- wp:paragraph {"className":"loopin-offer__intro"} -->
+<p class="loopin-offer__intro"><?php echo $e( $detail['offer_intro'] ); ?></p>
+<!-- /wp:paragraph --><?php endif; ?></div>
 <!-- /wp:column -->
 
 <!-- wp:column {"width":"66%"} -->
@@ -81,7 +94,7 @@ function loopin_service_page_content( $slug, $number ) {
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Three Steps, <em>No Noise</em></h2>
+<h2 class="wp-block-heading"><?php echo $e( $approach_title[0] ); ?><em><?php echo $e( $approach_title[1] ); ?></em></h2>
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 
@@ -124,17 +137,34 @@ function loopin_service_page_content( $slug, $number ) {
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --><?php endforeach; ?></div>
 <!-- /wp:columns --></div>
-<!-- /wp:group -->
+<!-- /wp:group --><?php if ( ! empty( $detail['why'] ) ) : ?>
+
+<!-- wp:group {"align":"full","className":"loopin-section loopin-service-why","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull loopin-section loopin-service-why"><!-- wp:group {"align":"wide","className":"loopin-service-why__inner","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide loopin-service-why__inner"><!-- wp:heading -->
+<h2 class="wp-block-heading"><?php echo $e( $detail['why'][0] ); ?></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"loopin-service-why__text"} -->
+<p class="loopin-service-why__text"><?php echo $e( $detail['why'][1] ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --><?php endif; ?>
 
 <!-- wp:group {"align":"full","className":"loopin-section loopin-cta","layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull loopin-section loopin-cta"><!-- wp:group {"align":"wide","className":"loopin-cta__inner","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
-<div class="wp-block-group alignwide loopin-cta__inner"><!-- wp:group {"className":"loopin-cta__text","layout":{"type":"default"}} -->
-<div class="wp-block-group loopin-cta__text"><!-- wp:heading -->
-<h2 class="wp-block-heading">Ready to start with <em><?php echo $e( $service['name'] ); ?></em>?</h2>
-<!-- /wp:heading -->
+<div class="wp-block-group alignwide loopin-cta__inner"><?php if ( '' !== $cta['lead'] ) : ?><!-- wp:group {"className":"loopin-cta__text loopin-cta__text--wide","layout":{"type":"default"}} -->
+<div class="wp-block-group loopin-cta__text loopin-cta__text--wide"><?php else : ?><!-- wp:group {"className":"loopin-cta__text","layout":{"type":"default"}} -->
+<div class="wp-block-group loopin-cta__text"><?php endif; ?><!-- wp:heading -->
+<h2 class="wp-block-heading"><?php echo $e( $cta['heading'][0] ); ?><em><?php echo $e( $cta['heading'][1] ); ?></em><?php echo $e( $cta['heading'][2] ); ?></h2>
+<!-- /wp:heading --><?php if ( '' !== $cta['lead'] ) : ?>
+
+<!-- wp:paragraph {"className":"loopin-cta__lead"} -->
+<p class="loopin-cta__lead"><?php echo $e( $cta['lead'] ); ?></p>
+<!-- /wp:paragraph --><?php endif; ?>
 
 <!-- wp:paragraph -->
-<p>Tell us about your goals. We reply within one business day with a clear, practical plan.</p>
+<p><?php echo $e( $cta['text'] ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 

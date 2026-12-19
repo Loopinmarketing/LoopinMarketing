@@ -19,24 +19,39 @@ if ( ! defined( 'ABSPATH' ) ) {
 function loopin_service_details() {
 	return array(
 		'social-media-marketing'    => array(
-			'intro'     => 'We plan, create and manage social content that keeps your brand visible, consistent and worth following, so your audience grows because people genuinely want to hear from you.',
-			'offerings' => array(
-				'Platform strategy for Instagram, Facebook, LinkedIn and YouTube',
-				'Monthly editorial calendars built around your goals',
-				'Post, carousel and short-form video design',
-				'Captions and copy written in your brand voice',
-				'Community management: comments, messages and replies',
-				'Monthly reports with clear next steps',
+			'title'          => 'Social Media Marketing Agency in Chennai',
+			'intro'          => 'We take care of your brand’s social media journey from idea to execution. As a social media marketing agency in Chennai, Loopin Marketing handles everything from trend research and engaging reel scripts to professional camera shoots, high-quality editing and consistent publishing. We create strategic content that captures attention, connects with your audience and builds a stronger brand presence.',
+			'offer_intro'    => 'Our social media marketing services cover every stage of content creation and account management.',
+			'offerings'      => array(
+				'Social media strategy and content planning',
+				'Trend research, topic research and creative ideation',
+				'Reel concepts, scripting and content direction',
+				'Professional camera setup and video production',
+				'High-quality video editing and post-production',
+				'Creative posts, carousels and visual content',
+				'Captions, keywords, hashtags and content optimisation',
+				'Content scheduling, publishing and account management',
+				'Performance tracking and monthly reports',
 			),
-			'approach'  => array(
-				array( 'Audit & Plan', 'We review your current profiles, audience and competitors, then agree on the channels, themes and posting rhythm that suit your business.' ),
-				array( 'Create & Publish', 'Our team produces each month’s content in advance, shares it for your approval and publishes on schedule.' ),
-				array( 'Engage & Improve', 'We respond to your community, track what resonates and adjust the calendar every month.' ),
+			'approach_title' => array( 'Three Steps, From ', 'Idea to Impact' ),
+			'approach'       => array(
+				array( 'Research & Strategise', 'We understand your business, research your industry, identify content opportunities and develop a social media strategy with relevant topics, reel ideas and scripts. Every plan is shaped around your brand, audience and business goals.' ),
+				array( 'Shoot, Create & Publish', 'Our team handles professional video shoots, creative production, high-quality editing and content publishing to maintain a consistent brand presence across your social media platforms.' ),
+				array( 'Analyse & Grow', 'We track content performance, study audience responses and continuously improve our content strategy to increase reach, engagement and brand visibility.' ),
 			),
-			'benefits'  => array(
-				array( 'Consistent presence', 'Your brand shows up regularly with a recognisable look and voice.' ),
-				array( 'Time back for your team', 'Planning, design and posting are handled end to end.' ),
-				array( 'Content that earns attention', 'Posts are planned around what your audience actually engages with.' ),
+			'benefits'       => array(
+				array( 'Professional Content Quality', 'Stand out with professionally shot reels, quality editing and creative storytelling that gives your brand a polished and consistent look.' ),
+				array( 'Consistent Brand Presence', 'Stay active and relevant with planned, researched and regularly published content that keeps your audience connected with your brand.' ),
+				array( 'Content With Direction', 'Every piece of content is created with a purpose, from attracting attention to building brand recognition and supporting your business goals.' ),
+			),
+			'why'            => array(
+				'Why Choose Loopin as Your Social Media Marketing Agency in Chennai?',
+				'We bring strategy, creative production and consistent execution together under one roof. From the first content idea to the final published post, we help businesses build a social media presence with clear direction and purpose.',
+			),
+			'cta'            => array(
+				'heading' => array( 'Ready to Elevate Your ', 'Social Presence', '?' ),
+				'lead'    => 'Let’s turn your brand’s ideas into engaging content and build a social presence that gets noticed.',
+				'text'    => 'Whether you’re looking to improve your Instagram presence, create professional reels or manage your social media consistently, Loopin Marketing is ready to help.',
 			),
 		),
 		'meta-ads'                  => array(
