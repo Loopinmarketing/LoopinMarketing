@@ -4,7 +4,7 @@
  * Slug: loopin/contact-page
  * Categories: loopin
  * Inserter: no
- * Description: Contact page: heading, intro and contact details on the left, the enquiry form on the right.
+ * Description: Contact page: heading, intro and contact details on the left, the enquiry form on the right. On phones the form comes before the details.
  *
  * @package Loopin
  */

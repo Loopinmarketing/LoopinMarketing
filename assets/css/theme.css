@@ -3064,3 +3064,28 @@ svg.loopin-logo__mark {
 		font-size: 8.5px;
 	}
 }
+
+/* Contact page on phones and tablets: heading and intro, then the form, then the contact details */
+@media (max-width: 781px) {
+	.loopin-contact .loopin-contact__columns {
+		flex-direction: column;
+		gap: 0;
+	}
+
+	.loopin-contact .loopin-contact__info {
+		display: contents;
+	}
+
+	.loopin-contact .loopin-contact__info > * {
+		order: 3;
+	}
+
+	.loopin-contact .loopin-contact__info > *:nth-child(-n+3) {
+		order: 1;
+	}
+
+	.loopin-contact .loopin-contact__columns > .wp-block-column:last-child {
+		order: 2;
+		margin-top: var(--wp--preset--spacing--50);
+	}
+}
