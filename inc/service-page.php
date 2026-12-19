@@ -194,19 +194,28 @@ function loopin_service_page_content( $slug, $number ) {
 <!-- wp:paragraph {"className":"loopin-compare__note"} -->
 <p class="loopin-compare__note"><?php echo $e( $detail['compare']['note'] ); ?></p>
 <!-- /wp:paragraph --><?php endif; ?></div>
-<!-- /wp:group --><?php endif; ?><?php if ( ! empty( $detail['terms'] ) ) : ?>
+<!-- /wp:group --><?php endif; ?><?php
+	// Lists under the prices: an optional "scope" list, then the terms.
+	$term_lists = array();
+	foreach ( array( 'scope', 'terms' ) as $list_key ) {
+		if ( ! empty( $detail[ $list_key ] ) ) {
+			$term_lists[] = $detail[ $list_key ];
+		}
+	}
+	foreach ( $term_lists as $term_list ) :
+		?>
 
 <!-- wp:group {"align":"wide","className":"loopin-terms","layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide loopin-terms"><!-- wp:heading {"level":3,"className":"loopin-terms__title"} -->
-<h3 class="wp-block-heading loopin-terms__title"><?php echo $e( $detail['terms']['title'] ); ?></h3>
+<h3 class="wp-block-heading loopin-terms__title"><?php echo $e( $term_list['title'] ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:list {"className":"loopin-terms__list"} -->
-<ul class="wp-block-list loopin-terms__list"><?php foreach ( $detail['terms']['items'] as $item ) : ?><!-- wp:list-item -->
+<ul class="wp-block-list loopin-terms__list"><?php foreach ( $term_list['items'] as $item ) : ?><!-- wp:list-item -->
 <li><?php echo $e( $item ); ?></li>
 <!-- /wp:list-item --><?php endforeach; ?></ul>
 <!-- /wp:list --></div>
-<!-- /wp:group --><?php endif; ?></div>
+<!-- /wp:group --><?php endforeach; ?></div>
 <!-- /wp:group --><?php endif; ?>
 
 <!-- wp:group {"align":"full","className":"loopin-section loopin-steps","layout":{"type":"constrained"}} -->
