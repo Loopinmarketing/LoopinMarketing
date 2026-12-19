@@ -98,8 +98,21 @@ function loopin_service_page_content( $slug, $number ) {
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"wide","className":"loopin-plans__grid","layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide loopin-plans__grid"><?php foreach ( $detail['plans'] as $plan ) : ?>
+<?php
+	// Main plans first (three across), then the extra cards (e.g. one-time service, custom pricing) two across.
+	$plan_rows = array(
+		'loopin-plans__grid'                          => array(),
+		'loopin-plans__grid loopin-plans__grid--two' => array(),
+	);
+	foreach ( $detail['plans'] as $plan ) {
+		$plan_rows[ empty( $plan['extra'] ) ? 'loopin-plans__grid' : 'loopin-plans__grid loopin-plans__grid--two' ][] = $plan;
+	}
+	foreach ( $plan_rows as $row_class => $row_plans ) :
+		if ( empty( $row_plans ) ) {
+			continue;
+		}
+		?><!-- wp:group {"align":"wide","className":"<?php echo esc_attr( $row_class ); ?>","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide <?php echo esc_attr( $row_class ); ?>"><?php foreach ( $row_plans as $plan ) : ?>
 	<?php
 	$plan_class = 'loopin-plan';
 	if ( ! empty( $plan['featured'] ) ) {
@@ -158,7 +171,38 @@ function loopin_service_page_content( $slug, $number ) {
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->
 <?php endforeach; ?></div>
-<!-- /wp:group --></div>
+<!-- /wp:group -->
+<?php endforeach; ?><?php if ( ! empty( $detail['compare'] ) ) : ?>
+
+<!-- wp:group {"align":"wide","className":"loopin-compare","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide loopin-compare"><!-- wp:heading {"level":3,"className":"loopin-compare__title"} -->
+<h3 class="wp-block-heading loopin-compare__title"><?php echo $e( $detail['compare']['title'] ); ?></h3>
+<!-- /wp:heading -->
+
+<!-- wp:table {"className":"loopin-compare__table"} -->
+<figure class="wp-block-table loopin-compare__table"><table><thead><tr><?php foreach ( $detail['compare']['columns'] as $i => $column ) : ?><th<?php echo ( isset( $detail['compare']['highlight'] ) && $detail['compare']['highlight'] === $i ) ? ' class="is-highlight"' : ''; ?>><?php echo $e( $column ); ?></th><?php endforeach; ?></tr></thead><tbody><?php foreach ( $detail['compare']['rows'] as $row ) : ?><tr><?php foreach ( $row as $i => $cell ) : ?><?php $cell_tag = 0 === $i ? 'th' : 'td'; ?><<?php echo $cell_tag; // phpcs:ignore WordPress.Security.EscapeOutput ?><?php echo ( isset( $detail['compare']['highlight'] ) && $detail['compare']['highlight'] === $i ) ? ' class="is-highlight"' : ''; ?>><?php
+	if ( true === $cell ) {
+		echo '<span class="loopin-compare__yes" role="img" aria-label="Included">✓</span>';
+	} elseif ( false === $cell ) {
+		echo '<span class="loopin-compare__no" role="img" aria-label="Not included">–</span>';
+	} else {
+		echo $e( $cell ); // phpcs:ignore WordPress.Security.EscapeOutput
+	}
+	?></<?php echo $cell_tag; // phpcs:ignore WordPress.Security.EscapeOutput ?>><?php endforeach; ?></tr><?php endforeach; ?></tbody></table></figure>
+<!-- /wp:table --></div>
+<!-- /wp:group --><?php endif; ?><?php if ( ! empty( $detail['terms'] ) ) : ?>
+
+<!-- wp:group {"align":"wide","className":"loopin-terms","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide loopin-terms"><!-- wp:heading {"level":3,"className":"loopin-terms__title"} -->
+<h3 class="wp-block-heading loopin-terms__title"><?php echo $e( $detail['terms']['title'] ); ?></h3>
+<!-- /wp:heading -->
+
+<!-- wp:list {"className":"loopin-terms__list"} -->
+<ul class="wp-block-list loopin-terms__list"><?php foreach ( $detail['terms']['items'] as $item ) : ?><!-- wp:list-item -->
+<li><?php echo $e( $item ); ?></li>
+<!-- /wp:list-item --><?php endforeach; ?></ul>
+<!-- /wp:list --></div>
+<!-- /wp:group --><?php endif; ?></div>
 <!-- /wp:group --><?php endif; ?>
 
 <!-- wp:group {"align":"full","className":"loopin-section loopin-steps","layout":{"type":"constrained"}} -->

@@ -3359,3 +3359,106 @@ svg.loopin-logo__mark {
 .loopin-plan .loopin-plan__tag {
 	width: fit-content;
 }
+
+/* Second row of plan cards: two across (e.g. one-time service and custom pricing) */
+.loopin-plans .loopin-plans__grid--two {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	margin-top: var(--wp--preset--spacing--50);
+}
+
+@media (max-width: 1023px) {
+	.loopin-plans .loopin-plans__grid--two {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* Package comparison table */
+.loopin-plans .loopin-compare {
+	margin-top: var(--wp--preset--spacing--70);
+}
+
+.loopin-compare .loopin-compare__title,
+.loopin-terms .loopin-terms__title {
+	margin: 0 0 20px;
+	font-size: var(--wp--preset--font-size--title);
+	letter-spacing: 0;
+}
+
+.loopin-compare .loopin-compare__table {
+	margin: 0;
+	overflow-x: auto;
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: 4px;
+	background-color: var(--wp--preset--color--surface);
+}
+
+.loopin-compare__table table {
+	width: 100%;
+	min-width: 520px;
+	border-collapse: collapse;
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.loopin-compare__table th,
+.loopin-compare__table td {
+	padding: 14px 18px;
+	border: 0;
+	border-bottom: 1px solid var(--wp--preset--color--border);
+	color: var(--wp--preset--color--white);
+	text-align: center;
+	vertical-align: middle;
+}
+
+.loopin-compare__table tr > :first-child {
+	text-align: left;
+	font-weight: 500;
+}
+
+.loopin-compare__table tbody tr:last-child > * {
+	border-bottom: 0;
+}
+
+.loopin-compare__table thead th {
+	color: var(--wp--preset--color--muted);
+	font-size: var(--wp--preset--font-size--label-sm);
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.loopin-compare__table .is-highlight {
+	background-color: rgba(245, 197, 24, 0.06);
+}
+
+.loopin-compare__table thead th.is-highlight {
+	color: var(--wp--preset--color--gold);
+}
+
+.loopin-compare__yes {
+	color: var(--wp--preset--color--gold);
+	font-weight: 700;
+}
+
+.loopin-compare__no {
+	color: var(--wp--preset--color--muted);
+}
+
+/* Important package terms */
+.loopin-plans .loopin-terms {
+	margin-top: var(--wp--preset--spacing--60);
+}
+
+.loopin-terms .loopin-terms__list {
+	margin: 0;
+	padding-left: 20px;
+}
+
+.loopin-terms__list li {
+	margin: 0 0 8px;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.6;
+}
+
+.loopin-terms__list li::marker {
+	color: var(--wp--preset--color--gold);
+}
