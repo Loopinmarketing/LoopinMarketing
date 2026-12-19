@@ -3443,6 +3443,12 @@ svg.loopin-logo__mark {
 	color: var(--wp--preset--color--muted);
 }
 
+.loopin-compare .loopin-compare__note {
+	margin: 12px 0 0;
+	color: var(--wp--preset--color--muted);
+	font-size: var(--wp--preset--font-size--small);
+}
+
 /* Important package terms */
 .loopin-plans .loopin-terms {
 	margin-top: var(--wp--preset--spacing--60);

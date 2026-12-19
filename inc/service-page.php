@@ -189,7 +189,11 @@ function loopin_service_page_content( $slug, $number ) {
 		echo $e( $cell ); // phpcs:ignore WordPress.Security.EscapeOutput
 	}
 	?></<?php echo $cell_tag; // phpcs:ignore WordPress.Security.EscapeOutput ?>><?php endforeach; ?></tr><?php endforeach; ?></tbody></table></figure>
-<!-- /wp:table --></div>
+<!-- /wp:table --><?php if ( ! empty( $detail['compare']['note'] ) ) : ?>
+
+<!-- wp:paragraph {"className":"loopin-compare__note"} -->
+<p class="loopin-compare__note"><?php echo $e( $detail['compare']['note'] ); ?></p>
+<!-- /wp:paragraph --><?php endif; ?></div>
 <!-- /wp:group --><?php endif; ?><?php if ( ! empty( $detail['terms'] ) ) : ?>
 
 <!-- wp:group {"align":"wide","className":"loopin-terms","layout":{"type":"default"}} -->
