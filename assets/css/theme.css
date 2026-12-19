@@ -3129,3 +3129,8 @@ svg.loopin-logo__mark {
 	opacity: 0;
 	transform: translateY(-70%);
 }
+
+/* Hide the incoming and outgoing words outside the line (a little room for italics and descenders) */
+.loopin-hero .loopin-hero__title em.loopin-rotator.is-ready {
+	clip-path: inset(-0.05em -0.3em -0.1em -0.1em);
+}
