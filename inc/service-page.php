@@ -87,6 +87,64 @@ function loopin_service_page_content( $slug, $number ) {
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
+<?php if ( ! empty( $detail['plans'] ) ) : ?><!-- wp:group {"align":"full","className":"loopin-section loopin-plans","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull loopin-section loopin-plans"><!-- wp:group {"align":"wide","className":"loopin-steps__head","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide loopin-steps__head"><!-- wp:paragraph {"className":"is-style-label"} -->
+<p class="is-style-label">Pricing</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Plans &amp; <em>Pricing</em></h2>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"wide","className":"loopin-plans__grid","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide loopin-plans__grid"><?php foreach ( $detail['plans'] as $plan ) : ?>
+	<?php
+	$plan_class = 'loopin-plan' . ( ! empty( $plan['featured'] ) ? ' loopin-plan--featured' : '' );
+	$plan_link  = esc_url(
+		add_query_arg(
+			array(
+				'service' => rawurlencode( $service['name'] ),
+				'plan'    => rawurlencode( $plan['name'] . ' (' . $plan['price'] . $plan['period'] . ')' ),
+			),
+			home_url( '/contact/' )
+		) . '#contact-form'
+	);
+	?><!-- wp:group {"className":"<?php echo esc_attr( $plan_class ); ?>","layout":{"type":"default"}} -->
+<div class="wp-block-group <?php echo esc_attr( $plan_class ); ?>"><!-- wp:paragraph {"className":"loopin-plan__tag"} -->
+<p class="loopin-plan__tag"><?php echo $e( $plan['tag'] ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3,"className":"loopin-plan__name"} -->
+<h3 class="wp-block-heading loopin-plan__name"><?php echo $e( $plan['name'] ); ?></h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"loopin-plan__price"} -->
+<p class="loopin-plan__price"><strong><?php echo $e( $plan['price'] ); ?></strong> <span><?php echo $e( $plan['period'] ); ?></span></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"loopin-plan__text"} -->
+<p class="loopin-plan__text"><?php echo $e( $plan['text'] ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"loopin-plan__list"} -->
+<ul class="wp-block-list loopin-plan__list"><?php foreach ( $plan['items'] as $item ) : ?><!-- wp:list-item -->
+<li><?php echo $e( $item ); ?></li>
+<!-- /wp:list-item --><?php endforeach; ?></ul>
+<!-- /wp:list -->
+
+<!-- wp:buttons {"className":"loopin-plan__action"} -->
+<div class="wp-block-buttons loopin-plan__action"><?php if ( ! empty( $plan['featured'] ) ) : ?><!-- wp:button {"width":100} -->
+<div class="wp-block-button has-custom-width wp-block-button__width-100"><?php else : ?><!-- wp:button {"width":100,"className":"is-style-outline"} -->
+<div class="wp-block-button has-custom-width wp-block-button__width-100 is-style-outline"><?php endif; ?><a class="wp-block-button__link wp-element-button" href="<?php echo $plan_link; // phpcs:ignore WordPress.Security.EscapeOutput ?>">Select <?php echo $e( $plan['name'] ); ?> →</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group -->
+<?php endforeach; ?></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --><?php endif; ?>
+
 <!-- wp:group {"align":"full","className":"loopin-section loopin-steps","layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull loopin-section loopin-steps"><!-- wp:group {"align":"wide","className":"loopin-steps__head","layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide loopin-steps__head"><!-- wp:paragraph {"className":"is-style-label"} -->

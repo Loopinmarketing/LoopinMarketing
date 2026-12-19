@@ -14,6 +14,27 @@
 	var button = form.querySelector( '.loopin-form__submit' );
 	var buttonText = button ? button.textContent : '';
 
+	// Arriving from a price plan button (?service=...&plan=...): pick the service
+	// and start the message with the chosen plan.
+	if ( window.URLSearchParams ) {
+		var params = new URLSearchParams( window.location.search );
+		var wantService = ( params.get( 'service' ) || '' ).slice( 0, 60 );
+		var wantPlan = ( params.get( 'plan' ) || '' ).slice( 0, 80 );
+		var serviceSelect = form.querySelector( '#loopin-service' );
+
+		if ( serviceSelect && wantService ) {
+			Array.prototype.forEach.call( serviceSelect.options, function ( option ) {
+				if ( option.value === wantService ) {
+					serviceSelect.value = wantService;
+				}
+			} );
+		}
+
+		if ( message && wantPlan && serviceSelect && serviceSelect.value === wantService && '' === message.value ) {
+			message.value = 'Hi, I’m interested in the ' + wantPlan + ' plan for ' + wantService + '.';
+		}
+	}
+
 	if ( message && counter ) {
 		var update = function () {
 			counter.textContent = message.value.length;

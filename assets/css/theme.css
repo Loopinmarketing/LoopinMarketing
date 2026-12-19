@@ -3158,3 +3158,135 @@ svg.loopin-logo__mark {
 .loopin-hero .loopin-hero__title {
 	text-wrap: wrap;
 }
+
+/* ==========================================================================
+   Service pages: price plans (3 cards, the middle one highlighted)
+   ========================================================================== */
+
+.loopin-plans__grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--wp--preset--spacing--50);
+	align-items: stretch;
+}
+
+.loopin-plans__grid > * {
+	margin-block-start: 0 !important;
+}
+
+.loopin-plan {
+	display: flex;
+	flex-direction: column;
+	padding: var(--wp--preset--spacing--50);
+	background-color: var(--wp--preset--color--surface);
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: 4px;
+	transition: transform 250ms ease-out, border-color 250ms ease-out;
+}
+
+.loopin-plan > * {
+	margin-block-start: 0 !important;
+}
+
+.loopin-plan:hover {
+	transform: translateY(-4px);
+	border-color: var(--wp--preset--color--border-strong);
+}
+
+.loopin-plan--featured,
+.loopin-plan--featured:hover {
+	border-color: var(--wp--preset--color--gold);
+}
+
+.loopin-plan .loopin-plan__tag {
+	align-self: flex-start;
+	margin: 0 0 16px;
+	color: var(--wp--preset--color--gold);
+	font-size: var(--wp--preset--font-size--label-sm);
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.loopin-plan--featured .loopin-plan__tag {
+	padding: 4px 10px;
+	border-radius: 2px;
+	background-color: var(--wp--preset--color--gold);
+	color: var(--wp--preset--color--black);
+}
+
+.loopin-plan .loopin-plan__name {
+	margin: 0 0 8px;
+	font-size: var(--wp--preset--font-size--title);
+	letter-spacing: 0;
+}
+
+.loopin-plan .loopin-plan__price {
+	margin: 0 0 16px;
+	color: var(--wp--preset--color--white);
+}
+
+.loopin-plan__price strong {
+	font-size: var(--wp--preset--font-size--x-large);
+	font-weight: 600;
+	letter-spacing: -0.5px;
+}
+
+.loopin-plan__price span {
+	color: var(--wp--preset--color--muted, #a1a1a1);
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.loopin-plan .loopin-plan__text {
+	margin: 0 0 24px;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.6;
+}
+
+.loopin-plan .loopin-plan__list {
+	flex: 1 1 auto;
+	margin: 0 0 28px;
+	padding: 0;
+	list-style: none;
+	border-top: 1px solid var(--wp--preset--color--border);
+}
+
+.loopin-plan__list li {
+	position: relative;
+	margin: 0;
+	padding: 10px 0 10px 26px;
+	border-bottom: 1px solid var(--wp--preset--color--border);
+	color: var(--wp--preset--color--white);
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.5;
+}
+
+.loopin-plan__list li::before {
+	content: "";
+	position: absolute;
+	top: 15px;
+	left: 2px;
+	width: 10px;
+	height: 5px;
+	border-left: 2px solid var(--wp--preset--color--gold);
+	border-bottom: 2px solid var(--wp--preset--color--gold);
+	transform: rotate(-45deg);
+}
+
+.loopin-plan .loopin-plan__action {
+	margin: 0;
+}
+
+@media (max-width: 1023px) {
+	.loopin-plans__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.loopin-plan,
+	.loopin-plan:hover {
+		transition: none;
+		transform: none;
+	}
+}
