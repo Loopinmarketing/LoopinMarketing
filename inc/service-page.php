@@ -49,9 +49,9 @@ function loopin_service_page_content( $slug, $number ) {
 <h1 class="wp-block-heading"><?php echo $e( $title ); ?></h1>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"className":"loopin-page-intro__text"} -->
-<p class="loopin-page-intro__text"><?php echo $e( $detail['intro'] ); ?></p>
-<!-- /wp:paragraph -->
+<?php foreach ( (array) $detail['intro'] as $intro_i => $intro_text ) : ?><?php echo $intro_i ? "\n\n" : ''; ?><!-- wp:paragraph {"className":"loopin-page-intro__text"} -->
+<p class="loopin-page-intro__text"><?php echo $e( $intro_text ); ?></p>
+<!-- /wp:paragraph --><?php endforeach; ?>
 
 <!-- wp:buttons {"className":"loopin-service-intro__actions"} -->
 <div class="wp-block-buttons loopin-service-intro__actions"><!-- wp:button -->
