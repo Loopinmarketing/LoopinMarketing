@@ -101,32 +101,48 @@ function loopin_service_page_content( $slug, $number ) {
 <!-- wp:group {"align":"wide","className":"loopin-plans__grid","layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide loopin-plans__grid"><?php foreach ( $detail['plans'] as $plan ) : ?>
 	<?php
-	$plan_class = 'loopin-plan' . ( ! empty( $plan['featured'] ) ? ' loopin-plan--featured' : '' );
-	$plan_link  = esc_url(
+	$plan_class = 'loopin-plan';
+	if ( ! empty( $plan['featured'] ) ) {
+		$plan_class .= ' loopin-plan--featured';
+	}
+	if ( ! empty( $plan['wide'] ) ) {
+		$plan_class .= ' loopin-plan--wide';
+	}
+	$plan_price  = isset( $plan['price'] ) ? $plan['price'] : '';
+	$plan_period = isset( $plan['period'] ) ? $plan['period'] : '';
+	$plan_button = isset( $plan['button'] ) ? $plan['button'] : 'Select ' . $plan['name'];
+	$plan_label  = isset( $plan['enquiry'] ) ? $plan['enquiry'] : $plan['name'] . ( '' !== $plan_price ? ' (' . $plan_price . $plan_period . ')' : '' );
+	$plan_link   = esc_url(
 		add_query_arg(
 			array(
 				'service' => rawurlencode( $service['name'] ),
-				'plan'    => rawurlencode( $plan['name'] . ' (' . $plan['price'] . $plan['period'] . ')' ),
+				'plan'    => rawurlencode( $plan_label ),
 			),
 			home_url( '/contact/' )
 		) . '#contact-form'
 	);
 	?><!-- wp:group {"className":"<?php echo esc_attr( $plan_class ); ?>","layout":{"type":"default"}} -->
-<div class="wp-block-group <?php echo esc_attr( $plan_class ); ?>"><!-- wp:paragraph {"className":"loopin-plan__tag"} -->
+<div class="wp-block-group <?php echo esc_attr( $plan_class ); ?>"><!-- wp:group {"className":"loopin-plan__head","layout":{"type":"default"}} -->
+<div class="wp-block-group loopin-plan__head"><!-- wp:paragraph {"className":"loopin-plan__tag"} -->
 <p class="loopin-plan__tag"><?php echo $e( $plan['tag'] ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":3,"className":"loopin-plan__name"} -->
 <h3 class="wp-block-heading loopin-plan__name"><?php echo $e( $plan['name'] ); ?></h3>
-<!-- /wp:heading -->
+<!-- /wp:heading --><?php if ( '' !== $plan_price ) : ?>
 
 <!-- wp:paragraph {"className":"loopin-plan__price"} -->
-<p class="loopin-plan__price"><strong><?php echo $e( $plan['price'] ); ?></strong> <span><?php echo $e( $plan['period'] ); ?></span></p>
-<!-- /wp:paragraph -->
+<p class="loopin-plan__price"><strong><?php echo $e( $plan_price ); ?></strong> <span><?php echo $e( $plan_period ); ?></span></p>
+<!-- /wp:paragraph --><?php endif; ?><?php if ( ! empty( $plan['note'] ) ) : ?>
+
+<!-- wp:paragraph {"className":"loopin-plan__note"} -->
+<p class="loopin-plan__note"><?php echo $e( $plan['note'] ); ?></p>
+<!-- /wp:paragraph --><?php endif; ?>
 
 <!-- wp:paragraph {"className":"loopin-plan__text"} -->
 <p class="loopin-plan__text"><?php echo $e( $plan['text'] ); ?></p>
-<!-- /wp:paragraph -->
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
 
 <!-- wp:list {"className":"loopin-plan__list"} -->
 <ul class="wp-block-list loopin-plan__list"><?php foreach ( $plan['items'] as $item ) : ?><!-- wp:list-item -->
@@ -137,7 +153,7 @@ function loopin_service_page_content( $slug, $number ) {
 <!-- wp:buttons {"className":"loopin-plan__action"} -->
 <div class="wp-block-buttons loopin-plan__action"><?php if ( ! empty( $plan['featured'] ) ) : ?><!-- wp:button {"width":100} -->
 <div class="wp-block-button has-custom-width wp-block-button__width-100"><?php else : ?><!-- wp:button {"width":100,"className":"is-style-outline"} -->
-<div class="wp-block-button has-custom-width wp-block-button__width-100 is-style-outline"><?php endif; ?><a class="wp-block-button__link wp-element-button" href="<?php echo $plan_link; // phpcs:ignore WordPress.Security.EscapeOutput ?>">Select <?php echo $e( $plan['name'] ); ?> →</a></div>
+<div class="wp-block-button has-custom-width wp-block-button__width-100 is-style-outline"><?php endif; ?><a class="wp-block-button__link wp-element-button" href="<?php echo $plan_link; // phpcs:ignore WordPress.Security.EscapeOutput ?>"><?php echo $e( $plan_button ); ?> →</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->
