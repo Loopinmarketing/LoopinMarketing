@@ -13,7 +13,7 @@
 <!-- wp:group {"align":"full","className":"loopin-section loopin-hero","layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull loopin-section loopin-hero"><!-- wp:group {"align":"wide","className":"loopin-hero__inner","layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide loopin-hero__inner"><!-- wp:heading {"level":1,"className":"loopin-hero__title"} -->
-<h1 class="wp-block-heading loopin-hero__title">Digital Marketing Agency in Chennai for <em>Growing Businesses</em></h1>
+<h1 class="wp-block-heading loopin-hero__title">Digital Marketing Agency in Chennai for <em class="loopin-rotator" data-words="Growing Businesses|Founders|Startups|Fashion Brands|Interior &amp; Real Estate|D2C Brands">Growing Businesses</em></h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"loopin-hero__sub"} -->

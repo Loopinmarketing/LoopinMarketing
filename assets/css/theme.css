@@ -3089,3 +3089,43 @@ svg.loopin-logo__mark {
 		margin-top: var(--wp--preset--spacing--50);
 	}
 }
+
+/* ==========================================================================
+   Hero: rotating gold words (assets/js/rotator.js)
+   Words are set in patterns/hero.php (data-words, separated by |).
+   ========================================================================== */
+
+.loopin-hero .loopin-hero__title em.loopin-rotator.is-ready {
+	position: relative;
+	display: inline-block;
+	vertical-align: bottom;
+	white-space: nowrap;
+	background: none;
+	color: var(--wp--preset--color--gold);
+	-webkit-text-fill-color: currentColor;
+	animation: none;
+	transition: width 450ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.loopin-rotator__word {
+	position: absolute;
+	top: 0;
+	left: 0;
+	display: inline-block;
+	padding-right: 0.06em;
+	white-space: nowrap;
+	opacity: 0;
+	transform: translateY(70%);
+	transition: transform 550ms cubic-bezier(0.2, 0, 0, 1), opacity 400ms ease-out;
+}
+
+.loopin-rotator__word.is-active {
+	position: relative;
+	opacity: 1;
+	transform: none;
+}
+
+.loopin-rotator__word.is-leaving {
+	opacity: 0;
+	transform: translateY(-70%);
+}
