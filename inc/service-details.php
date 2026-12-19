@@ -92,6 +92,20 @@ function loopin_service_details() {
 					),
 				),
 			),
+			'terms'          => array(
+				'title' => 'Important Package Terms and Conditions',
+				'items' => array(
+					'All prices are monthly production fees.',
+					'Foundation includes client-provided footage; filming is not included.',
+					'Advanced includes one half-day shoot within Chennai.',
+					'Signature includes one full-day shoot within Chennai.',
+					'Additional shoot days, travel outside Chennai, studio rentals, actors, models, props and location permissions are charged separately.',
+					'Video duration and format must be approved before production.',
+					'Revisions cover reasonable edits, not complete reshoots or changes to approved concepts.',
+					'GST, if applicable, is charged separately.',
+					'Music and stock assets are subject to licensing availability.',
+				),
+			),
 			'approach_title' => array( 'Three Steps, From ', 'Idea to Impact' ),
 			'approach'       => array(
 				array( 'Research & Strategise', 'We understand your business, research your industry, identify content opportunities and develop a social media strategy with relevant topics, reel ideas and scripts. Every plan is shaped around your brand, audience and business goals.' ),
