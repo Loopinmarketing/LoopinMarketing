@@ -4,7 +4,7 @@
  * Markup (the first word is the real text, so Google and screen readers read it):
  *   <em class="loopin-rotator" data-words="Growing Businesses|Founders">Growing Businesses</em>
  *
- * Every 3 seconds the word slides up and out and the next slides up and in.
+ * Every 2 seconds the word slides up and out and the next slides up and in.
  * Off for visitors who ask their device for reduced motion.
  */
 ( function () {
@@ -55,6 +55,6 @@
 			window.setTimeout( function () {
 				out.classList.remove( 'is-leaving' );
 			}, 600 );
-		}, 3000 );
+		}, 2000 );
 	} );
 } )();

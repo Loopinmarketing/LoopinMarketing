@@ -17,11 +17,11 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1} -->
-<h1 class="wp-block-heading">Capabilities Built for <em>Modern Growth.</em></h1>
+<h1 class="wp-block-heading">Everything Your Brand Needs to <em>Grow Forward.</em></h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"loopin-page-intro__text"} -->
-<p class="loopin-page-intro__text">Every engagement is tailored to your commercial goals, delivered in a clean, integrated discipline without unnecessary complexity.</p>
+<p class="loopin-page-intro__text">We bring the right thinking, creativity and execution together to help businesses build a stronger digital presence and achieve meaningful growth.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->

@@ -4,7 +4,7 @@
  * Slug: loopin/services-list
  * Categories: loopin
  * Keywords: services, list, numbered
- * Description: All 10 services as numbered rows with a one-line summary and a "Learn More" link.
+ * Description: All 10 services as numbered rows with a one-line summary and a "Get Details" link.
  *
  * @package Loopin
  */
@@ -28,7 +28,7 @@ $loopin_number = 0;
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"loopin-more"} -->
-<p class="loopin-more"><a href="<?php echo esc_url( loopin_service_url( $loopin_slug ) ); ?>">Learn More →</a></p>
+<p class="loopin-more"><a href="<?php echo esc_url( loopin_service_url( $loopin_slug ) ); ?>">Get Details →</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
