@@ -1718,6 +1718,7 @@ body.blog:not(.paged) .loopin-blog-grid > .wp-block-post:first-child {
 .loopin-field select.is-locked {
 	opacity: 1;
 	color: var(--wp--preset--color--white);
+	padding-right: 12px;
 	background-image: none;
 	cursor: not-allowed;
 }
