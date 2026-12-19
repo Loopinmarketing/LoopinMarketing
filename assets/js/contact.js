@@ -14,24 +14,100 @@
 	var button = form.querySelector( '.loopin-form__submit' );
 	var buttonText = button ? button.textContent : '';
 
-	// Arriving from a price plan button (?service=...&plan=...): pick the service
-	// and start the message with the chosen plan.
-	if ( window.URLSearchParams ) {
+	var serviceSelect = form.querySelector( '#loopin-service' );
+	var budget = form.querySelector( '#loopin-budget' );
+	var chosen = form.querySelector( '[data-loopin-chosen]' );
+	var plans = {};
+	var locked = false;
+	try {
+		plans = JSON.parse( ( budget && budget.getAttribute( 'data-plans' ) ) || '{}' );
+	} catch ( e ) {
+		plans = {};
+	}
+
+	function addOption( value, text ) {
+		var option = document.createElement( 'option' );
+		option.value = value;
+		option.textContent = text;
+		budget.appendChild( option );
+		return option;
+	}
+
+	// The budget list shows the chosen service's plans. Until a service is
+	// picked it only says to pick one first.
+	function fillBudget( service ) {
+		if ( ! budget ) {
+			return;
+		}
+		var entry = plans[ service ];
+		budget.innerHTML = '';
+		if ( ! entry ) {
+			addOption( '', 'Select a service first' );
+			return;
+		}
+		addOption( '', entry.plans ? 'Select a plan' : 'Select a range' );
+		entry.options.forEach( function ( label ) {
+			addOption( label, label );
+		} );
+	}
+
+	// Keeps a field's value but stops it being changed. A disabled field is not
+	// sent with the form, so a hidden copy carries the value.
+	function lock( select ) {
+		var copy = document.createElement( 'input' );
+		copy.type = 'hidden';
+		copy.name = select.name;
+		copy.value = select.value;
+		select.parentNode.appendChild( copy );
+		select.options[ select.selectedIndex ].defaultSelected = true;
+		select.disabled = true;
+		select.classList.add( 'is-locked' );
+	}
+
+	if ( serviceSelect && budget ) {
+		fillBudget( serviceSelect.value );
+		serviceSelect.addEventListener( 'change', function () {
+			fillBudget( serviceSelect.value );
+		} );
+		form.addEventListener( 'reset', function () {
+			window.setTimeout( function () {
+				if ( ! locked ) {
+					fillBudget( serviceSelect.value );
+				}
+			}, 0 );
+		} );
+	}
+
+	// Arriving from a price plan button (?service=...&plan=...): choose the
+	// service and plan, lock both, and start the message with the plan.
+	if ( window.URLSearchParams && serviceSelect ) {
 		var params = new URLSearchParams( window.location.search );
 		var wantService = ( params.get( 'service' ) || '' ).slice( 0, 60 );
-		var wantPlan = ( params.get( 'plan' ) || '' ).slice( 0, 80 );
-		var serviceSelect = form.querySelector( '#loopin-service' );
+		var wantPlan = ( params.get( 'plan' ) || '' ).slice( 0, 100 );
 
-		if ( serviceSelect && wantService ) {
-			Array.prototype.forEach.call( serviceSelect.options, function ( option ) {
-				if ( option.value === wantService ) {
-					serviceSelect.value = wantService;
+		if ( wantService && plans[ wantService ] ) {
+			serviceSelect.value = wantService;
+			fillBudget( wantService );
+
+			if ( wantPlan && plans[ wantService ].options.indexOf( wantPlan ) !== -1 ) {
+				budget.value = wantPlan;
+				lock( serviceSelect );
+				lock( budget );
+				locked = true;
+
+				if ( chosen ) {
+					var link = document.createElement( 'a' );
+					link.href = plans[ wantService ].url;
+					link.textContent = 'Change plan';
+					chosen.textContent = 'You chose ' + wantPlan + ' for ' + wantService + '. ';
+					chosen.appendChild( link );
+					chosen.hidden = false;
 				}
-			} );
-		}
+			}
 
-		if ( message && wantPlan && serviceSelect && serviceSelect.value === wantService && '' === message.value ) {
-			message.value = 'Hi, I’m interested in the ' + wantPlan + ' plan for ' + wantService + '.';
+			if ( message && wantPlan && '' === message.value ) {
+				message.value = 'Hi, I’m interested in the ' + wantPlan + ' plan for ' + wantService + '.';
+			}
 		}
 	}
 

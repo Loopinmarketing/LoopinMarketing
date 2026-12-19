@@ -27,6 +27,52 @@ function loopin_budget_options() {
 }
 
 /**
+ * How a price plan is named in the contact form, e.g. "Foundation (₹6,999/month)".
+ * The plan buttons on service pages send this same name to the Contact page.
+ *
+ * @param array $plan One plan from loopin_service_details().
+ * @return string
+ */
+function loopin_plan_label( $plan ) {
+	if ( isset( $plan['enquiry'] ) ) {
+		return $plan['enquiry'];
+	}
+	$price  = isset( $plan['price'] ) ? $plan['price'] : '';
+	$period = isset( $plan['period'] ) ? $plan['period'] : '';
+	return $plan['name'] . ( '' !== $price ? ' (' . $price . $period . ')' : '' );
+}
+
+/**
+ * Budget choices for each service: its price plans, or the general ranges for a
+ * service that has no plans yet.
+ *
+ * @return array<string, array{url: string, plans: bool, options: string[]}>
+ */
+function loopin_plan_options() {
+	static $options = null;
+	if ( null !== $options ) {
+		return $options;
+	}
+	require_once get_theme_file_path( 'inc/service-details.php' );
+	$details = loopin_service_details();
+	$options = array();
+	foreach ( loopin_services() as $slug => $service ) {
+		$labels = array();
+		if ( ! empty( $details[ $slug ]['plans'] ) ) {
+			foreach ( $details[ $slug ]['plans'] as $plan ) {
+				$labels[] = loopin_plan_label( $plan );
+			}
+		}
+		$options[ $service['name'] ] = array(
+			'url'     => loopin_service_url( $slug ),
+			'plans'   => ! empty( $labels ),
+			'options' => $labels ? $labels : loopin_budget_options(),
+		);
+	}
+	return $options;
+}
+
+/**
  * Phone country codes offered in the form.
  *
  * @return array<string, string>
@@ -160,13 +206,16 @@ function loopin_contact_form_shortcode() {
 
 		<p class="loopin-field">
 			<label for="loopin-budget"><?php esc_html_e( 'Budget range', 'loopin' ); ?> <span class="loopin-optional">(<?php esc_html_e( 'optional', 'loopin' ); ?>)</span></label>
-			<select id="loopin-budget" name="loopin_budget">
+			<?php // The script swaps these for the chosen service's plans; without it the general ranges show. ?>
+			<select id="loopin-budget" name="loopin_budget" data-plans="<?php echo esc_attr( wp_json_encode( loopin_plan_options() ) ); ?>">
 				<option value=""><?php esc_html_e( 'Select a range', 'loopin' ); ?></option>
 				<?php foreach ( loopin_budget_options() as $budget ) : ?>
 					<option value="<?php echo esc_attr( $budget ); ?>"><?php echo esc_html( $budget ); ?></option>
 				<?php endforeach; ?>
 			</select>
 		</p>
+
+		<p class="loopin-field--full loopin-form__chosen" data-loopin-chosen hidden></p>
 
 		<p class="loopin-field loopin-field--full">
 			<label for="loopin-message"><?php esc_html_e( 'Message', 'loopin' ); ?></label>
@@ -255,7 +304,7 @@ function loopin_handle_enquiry() {
 		'phone'   => preg_replace( '/[^0-9 +()-]/', '', $field( 'loopin_phone', 20 ) ),
 		'company' => $field( 'loopin_company', 120 ),
 		'service' => $field( 'loopin_service', 60 ),
-		'budget'  => $field( 'loopin_budget', 60 ),
+		'budget'  => $field( 'loopin_budget', 100 ),
 		'message' => isset( $_POST['loopin_message'] ) ? mb_substr( sanitize_textarea_field( wp_unslash( $_POST['loopin_message'] ) ), 0, 2000 ) : '',
 		'consent' => ! empty( $_POST['loopin_consent'] ),
 	);
@@ -278,7 +327,12 @@ function loopin_handle_enquiry() {
 	if ( ! in_array( $data['service'], $services, true ) ) {
 		$errors['loopin_service'] = __( 'Please choose a service.', 'loopin' );
 	}
-	if ( '' !== $data['budget'] && ! in_array( $data['budget'], loopin_budget_options(), true ) ) {
+	$plan_options = loopin_plan_options();
+	$budgets      = loopin_budget_options();
+	if ( isset( $plan_options[ $data['service'] ] ) ) {
+		$budgets = array_merge( $budgets, $plan_options[ $data['service'] ]['options'] );
+	}
+	if ( '' !== $data['budget'] && ! in_array( $data['budget'], $budgets, true ) ) {
 		$data['budget'] = '';
 	}
 	if ( mb_strlen( trim( $data['message'] ) ) < 10 ) {

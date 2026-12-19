@@ -124,7 +124,7 @@ function loopin_service_page_content( $slug, $number ) {
 	$plan_price  = isset( $plan['price'] ) ? $plan['price'] : '';
 	$plan_period = isset( $plan['period'] ) ? $plan['period'] : '';
 	$plan_button = isset( $plan['button'] ) ? $plan['button'] : 'Select ' . $plan['name'];
-	$plan_label  = isset( $plan['enquiry'] ) ? $plan['enquiry'] : $plan['name'] . ( '' !== $plan_price ? ' (' . $plan_price . $plan_period . ')' : '' );
+	$plan_label  = loopin_plan_label( $plan ); // Same name the contact form's budget list uses.
 	$plan_link   = esc_url(
 		add_query_arg(
 			array(
