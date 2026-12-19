@@ -93,7 +93,7 @@ function loopin_service_details() {
 				),
 			),
 			'terms'          => array(
-				'title' => 'Important Package Terms and Conditions',
+				'title' => 'Important Terms and Conditions',
 				'items' => array(
 					'All prices are monthly production fees.',
 					'Foundation includes client-provided footage; filming is not included.',
@@ -273,7 +273,7 @@ function loopin_service_details() {
 				),
 			),
 			'terms'       => array(
-				'title' => 'Important Package Terms',
+				'title' => 'Important Terms and Conditions',
 				'items' => array(
 					'Advertising budget is not included in the management fee.',
 					'Clients pay Meta directly for advertising expenditure.',
@@ -622,7 +622,7 @@ function loopin_service_details() {
 				'note'      => 'Keyword and page quantities are monthly scope limits, not ranking guarantees.',
 			),
 			'terms'       => array(
-				'title' => 'Important SEO Package Terms',
+				'title' => 'Important Terms and Conditions',
 				'items' => array(
 					'SEO is a long-term strategy; rankings and traffic growth cannot be guaranteed.',
 					'Backlinks should be relevant, editorially appropriate, and acquired using ethical link-building practices. Avoid guaranteed high-authority link counts.',
@@ -986,7 +986,7 @@ function loopin_service_details() {
 				),
 			),
 			'terms'       => array(
-				'title' => 'Important Package Terms and Conditions',
+				'title' => 'Important Terms and Conditions',
 				'items' => array(
 					'All prices are monthly production fees.',
 					'Additional shoot days, travel outside Chennai, studio rentals, actors, models, props and location permissions are charged separately.',
@@ -1146,7 +1146,7 @@ function loopin_service_details() {
 				),
 			),
 			'terms'       => array(
-				'title' => 'Important Package Terms and Conditions',
+				'title' => 'Important Terms and Conditions',
 				'items' => array(
 					'All package prices are suggested monthly starting prices.',
 					'LinkedIn advertising budget is separate from management fees.',
