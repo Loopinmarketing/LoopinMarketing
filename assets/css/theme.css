@@ -3152,3 +3152,9 @@ svg.loopin-logo__mark {
 	margin-bottom: 0;
 	font-size: var(--wp--preset--font-size--large);
 }
+
+/* Hero heading: normal line wrapping, so "Digital Marketing Agency in" stays put while the gold words change
+   (balanced wrapping re-spreads the lines for short words and drops "in" to the next line) */
+.loopin-hero .loopin-hero__title {
+	text-wrap: wrap;
+}
