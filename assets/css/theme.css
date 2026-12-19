@@ -3354,3 +3354,8 @@ svg.loopin-logo__mark {
 		break-inside: avoid;
 	}
 }
+
+/* The plan tag box only as wide as its words */
+.loopin-plan .loopin-plan__tag {
+	width: fit-content;
+}
