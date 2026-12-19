@@ -37,10 +37,13 @@ The official website of **Loopin Marketing**, a digital marketing agency in Chen
 - 🎨 Dark and gold design with global styles editable in the Site Editor
 - 🧱 Every section is a block pattern that can be added, moved or removed
 - 🧩 10 service pages: ChatGPT Ads, Video Production, Website Development, Social Media Marketing, Influencer Marketing, Meta Ads, SEO, Google Ads, LinkedIn Marketing, Spotify Ads
+- 💰 Price plans on each service page, with one-time and custom pricing cards, a package comparison table and terms
+- 🎯 Choosing a plan opens the contact form with the service and plan already filled in and locked
 - 📰 Blog with featured post, category filter buttons, 3-column grid and page numbers
 - ⏱️ Automatic read time, related posts and reading progress bar on blog posts
 - 📑 Table of contents on long blog posts
 - ✉️ Built-in contact form that saves every enquiry in WordPress and emails it
+- 📋 The form's budget list shows the prices of the service the visitor picks
 - 🛡️ Spam protection without puzzles: hidden trap field, time check and rate limit
 - 📥 Private "Enquiries" section in wp-admin with an unread count
 - 🎁 First-visit offer popup, edited in WordPress
@@ -156,7 +159,7 @@ loopin/
 1. 📝 Write or edit content in WordPress
 2. 🎨 The Loopin theme lays it out in the dark and gold design
 3. ⚡ LiteSpeed Cache clears itself and the change is live in seconds
-4. ✉️ Visitors send enquiries through the contact form or WhatsApp
+4. ✉️ Visitors pick a plan or send enquiries through the contact form or WhatsApp
 5. 📥 Enquiries arrive by email and are saved in WordPress
 
 ---
