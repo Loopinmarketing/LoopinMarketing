@@ -3115,7 +3115,7 @@ svg.loopin-logo__mark {
 	padding-right: 0.06em;
 	white-space: nowrap;
 	opacity: 0;
-	transform: translateY(70%);
+	transform: translateY(110%);
 	transition: transform 550ms cubic-bezier(0.2, 0, 0, 1), opacity 400ms ease-out;
 }
 
@@ -3127,7 +3127,7 @@ svg.loopin-logo__mark {
 
 .loopin-rotator__word.is-leaving {
 	opacity: 0;
-	transform: translateY(-70%);
+	transform: translateY(-110%);
 }
 
 /* Hide the incoming and outgoing words outside the line (a little room for italics and descenders) */
