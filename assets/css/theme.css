@@ -3290,3 +3290,9 @@ svg.loopin-logo__mark {
 		transform: none;
 	}
 }
+
+/* Same height for every plan tag, so the plan names line up across the cards */
+.loopin-plan .loopin-plan__tag {
+	padding-top: 4px;
+	padding-bottom: 4px;
+}
