@@ -243,7 +243,7 @@ function loopin_contact_form_shortcode() {
 	</div>
 
 	<div class="loopin-form__footer">
-		<button type="submit" class="wp-element-button loopin-form__submit"><?php esc_html_e( 'Send Inquiry →', 'loopin' ); ?></button>
+		<button type="submit" class="wp-element-button loopin-form__submit"><?php esc_html_e( 'Send Enquiry →', 'loopin' ); ?></button>
 		<div class="loopin-form__result" aria-live="polite"><?php echo $notice; // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
 	</div>
 </form>
